@@ -1,3 +1,9 @@
 # local scratch / backups — never deploy
 *.bak
 intro-preview.html
+
+# internal business docs living in this folder. This repo is PUBLIC —
+# these are ignored so a stray `git add .` can never publish pricing,
+# margins, or delivery process.
+RyGar Labs — Service Delivery Playbook.md
+RyGarLabs-Profitability.html
