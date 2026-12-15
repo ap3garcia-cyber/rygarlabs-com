@@ -7,20 +7,19 @@
 
 <!-- ============================================================
      RYGARLABS.COM / CARD — digital business card (QR destination)
+     v2 "Night Shift": matches the homepage + @rygarlabs Instagram.
 
      ▸ PHONE lives in FOUR places: the tel: tile, the sms: tile,
-       the spec-sheet row (link + copy chip), and contact.vcf.
+       the details row (link + copy chip), and contact.vcf.
        Search "PHONE" — change all four together.
-     ▸ Fonts + palette come from the main site's /assets/fonts/,
-       so this page must stay on the rygarlabs.com origin.
-     ▸ Materials are pure CSS — no image files. Carbon twill,
-       brushed steel, machined bezel, anodised accent (Ion Blue).
+     ▸ Fonts + logo come from the main site's /assets/, so this page
+       must stay on the rygarlabs.com origin.
      ============================================================ -->
 
-<title>Ryan Garcia — RyGar Labs</title>
-<meta name="description" content="Digital business card for Ryan Garcia of RyGar Labs — custom websites, native iOS apps, and Google Business management in Bowling Green, KY."/>
+<title>Ryan Garcia | RyGar Labs</title>
+<meta name="description" content="Digital business card for Ryan Garcia of RyGar Labs. Websites for Bowling Green businesses that work the night shift. Free demo, no strings."/>
 <link rel="canonical" href="https://rygarlabs.com/card/"/>
-<meta name="theme-color" content="#0a0a0c"/>
+<meta name="theme-color" content="#05080c"/>
 <meta name="robots" content="noindex, follow"/>
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -29,9 +28,11 @@
 
 <meta property="og:type" content="profile"/>
 <meta property="og:url" content="https://rygarlabs.com/card/"/>
-<meta property="og:title" content="Ryan Garcia — RyGar Labs"/>
-<meta property="og:description" content="Websites, iOS apps, and Google Business management. Bowling Green, KY."/>
-<meta property="og:image" content="https://rygarlabs.com/og-image.png"/>
+<meta property="og:title" content="Ryan Garcia | RyGar Labs"/>
+<meta property="og:description" content="Websites for Bowling Green businesses that work the night shift. Free demo, no strings."/>
+<meta property="og:image" content="https://rygarlabs.com/og-image.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 
 <script type="application/ld+json">
@@ -39,629 +40,203 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Ryan Garcia",
-  "jobTitle": "Founder & Developer",
+  "jobTitle": "Founder & Web Developer",
   "email": "contact@rygarlabs.com",
   "telephone": "+1-615-957-3351",
   "url": "https://rygarlabs.com",
+  "sameAs": ["https://www.instagram.com/rygarlabs/"],
   "worksFor": { "@type": "ProfessionalService", "@id": "https://rygarlabs.com/#studio", "name": "RyGar Labs" },
   "address": { "@type": "PostalAddress", "addressLocality": "Bowling Green", "addressRegion": "KY", "addressCountry": "US" }
 }
 </script>
 
-<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin/>
 
 <style>
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('/assets/fonts/space-grotesk.woff2') format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter.woff2') format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url('/assets/fonts/jetbrains-mono.woff2') format('woff2')}
-
-/* ── tokens: lifted verbatim from rygarlabs.com so the card can never drift ── */
 :root{
-  --bg:#0a0a0c;
-  --bg-2:#101014;
-  --bg-3:#15151b;
-  --line:#222229;
-  --line-soft:#1a1a20;
-  --text:#ececf0;
-  --text-2:#9b9ba6;
-  --text-3:#7c7c88;
-  /* ── ACCENT ── every accented pixel on this card resolves to these six
-     values. Change them here and the button, the links, the wordmark, the
-     rail, the focus ring and the hover glows all move together. */
-  --accent:#5b8cff;        /* base — links, labels, rail digit          */
-  --accent-lt:#93b2ff;     /* top of the button's billet gradient       */
-  --accent-dk:#3a63cc;     /* bottom of it                              */
-  --accent-ink:#060f2c;    /* text ON the accent — must stay dark       */
-  --accent-glow:rgba(91,140,255,.4);   /* text-shadow behind accent type */
-  --accent-halo:rgba(91,140,255,.16);  /* tile hover bloom               */
-  --green:#5fbf7a;
-  --cyan:#3cc8ff;
-  --cyan-bright:#cdf3ff;
-  --cyan-dim:rgba(60,200,255,.42);
-  /* reactor palette — same names and values the site's HUD uses, so the
-     lifted markup needs no rewriting */
-  --jv-cyan:#3cc8ff;
-  --jv-cyan-bright:#cdf3ff;
-  --jv-white:#eefcff;
-  --display:'Space Grotesk',system-ui,sans-serif;
-  --body:'Inter',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-
-  /* material recipes — reused everywhere so the card feels machined from one stock */
-  --bevel: inset 0 1px 0 rgba(255,255,255,.065), inset 0 -1px 0 rgba(0,0,0,.6);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");
+  --bg:#05080c;--card:#0c1219;--card-2:#0a0f15;--line:#1b2430;
+  --text:#f2f3f6;--text-2:#a9b1bc;--text-3:#7d8794;
+  --amber:#e3a14f;--amber-hi:#efb468;--blue-hi:#4aa8d2;--ink:#05080c;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);color:var(--text);font-family:var(--body);
-  font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
-  min-height:100svh;display:flex;align-items:center;justify-content:center;
-  padding:max(26px,env(safe-area-inset-top)) 18px max(26px,env(safe-area-inset-bottom));
-  overflow-x:hidden;
-}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(46,143,181,.2),transparent 70%),var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding:max(24px,env(safe-area-inset-top)) 18px max(32px,env(safe-area-inset-bottom));display:flex;justify-content:center}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.card{width:100%;max-width:440px}
+
+/* top rail */
+.rail{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+.orbit{width:36px;height:36px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px var(--line);flex:none}
+.orbit img{width:100%;height:100%;display:block}
+.live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.live i{width:8px;height:8px;border-radius:50%;background:#5fbf7a;box-shadow:0 0 0 4px rgba(95,191,122,.15)}
+
+/* identity */
+.id{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.big-orbit{width:96px;height:96px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px var(--line),0 0 60px -14px rgba(227,161,79,.5);flex:none}
+.big-orbit img{width:100%;height:100%;display:block}
+.label{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi)}
+h1{font-size:44px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 6px}
+.role{font-size:15px;color:var(--text-2)}
+.shift{font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:12px}
+.shift span{color:var(--amber)}
+.pitch{color:var(--text-2);font-size:16.5px;margin-bottom:24px}
+.pitch b{color:var(--text);font-weight:600}
+
+/* actions */
+.save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--amber);color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-.01em;padding:16px;border-radius:14px;transition:background .15s ease}
+.save:hover{background:var(--amber-hi)}
+.save svg{width:20px;height:20px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 22px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 4px 12px;font-size:13px;font-weight:600;color:var(--text-2);transition:border-color .15s ease,color .15s ease}
+.tile:hover{border-color:#2c3a48;color:var(--text)}
+.tile svg{width:22px;height:22px;stroke:var(--amber)}
+
+/* free demo notification */
+.notif{display:flex;gap:12px;background:rgba(240,243,246,.96);color:#0b0f14;border-radius:18px;padding:13px 14px;margin-bottom:22px;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);transition:transform .15s ease}
+.notif:hover{transform:translateY(-1px)}
+.notif .ni{width:40px;height:40px;border-radius:10px;background:var(--ink);flex:none;padding:3px}
+.notif .ni img{width:100%;height:100%;display:block}
+.notif .nb{flex:1;min-width:0}
+.notif .nt{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#5b6570}
+.notif .nt span{font-weight:500;text-transform:none;letter-spacing:0}
+.notif strong{display:block;font-size:16px;letter-spacing:-.01em;margin-top:1px}
+.notif .nd{display:block;font-size:13.5px;color:#3d4650;line-height:1.35}
+
+/* details */
 address{font-style:normal}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.row{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center;padding:13px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row dt{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.row dd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;min-width:0}
+.row dd a{overflow-wrap:anywhere}
+.row dd a:hover{color:var(--amber)}
+.copy{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);border:1px solid var(--line);border-radius:7px;padding:5px 9px;flex:none}
+.copy:hover{border-color:var(--text-3);color:var(--text)}
+.copy.done{color:var(--amber);border-color:rgba(227,161,79,.5)}
 
-/* ══ MATERIAL: carbon-fibre twill ═══════════════════════════════
-   A 2×2 twill built from four 45° gradients — the light threads
-   run one way, the shadowed ones the other, so it reads as woven
-   cloth rather than a stripe pattern. 10px cell keeps the weave
-   fine enough to look like real 3K carbon on a phone screen. */
-.carbon{
-  background-color:#0c0c10;
-  background-image:
-    linear-gradient(27deg,  rgba(255,255,255,.034) 2.5px, transparent 2.5px),
-    linear-gradient(207deg, rgba(255,255,255,.034) 2.5px, transparent 2.5px),
-    linear-gradient(27deg,  rgba(0,0,0,.42) 2.5px, transparent 2.5px),
-    linear-gradient(207deg, rgba(0,0,0,.42) 2.5px, transparent 2.5px),
-    linear-gradient(90deg,  rgba(255,255,255,.016) 5px, transparent 5px),
-    linear-gradient(180deg, rgba(255,255,255,.022) 25%, rgba(0,0,0,.16) 25% 50%, transparent 50% 75%, rgba(255,255,255,.018) 75%);
-  background-position:0 2.5px, 5px 0, 0 0, 5px 2.5px, 0 0, 0 0;
-  background-size:10px 10px;
-}
-/* ══ MATERIAL: brushed steel ════════════════════════════════════
-   Anisotropic scratches (fine vertical stripes at irregular alpha)
-   under a broad top-lit gradient. */
-.brushed{
-  background-color:#16161c;
-  background-image:
-    repeating-linear-gradient(90deg,
-      rgba(255,255,255,.05) 0 1px, transparent 1px 2px,
-      rgba(0,0,0,.26) 2px 3px, transparent 3px 6px,
-      rgba(255,255,255,.028) 6px 7px, transparent 7px 11px),
-    linear-gradient(180deg,#24242e 0%,#1a1a21 46%,#101015 100%);
-}
+.also{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--text-2);margin-bottom:22px}
+.also b{color:var(--text);font-weight:600}
+.also span:last-child{font-family:var(--mono);font-size:12px;color:var(--amber);white-space:nowrap}
 
-/* ══ AMBIENT: the site's HUD, dialled to a whisper ══════════════ */
-#amb{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-  background:
-    radial-gradient(900px 620px at 50% -10%, rgba(60,200,255,.11), transparent 62%),
-    var(--bg);
-}
-#amb .grid{position:absolute;inset:-14%;opacity:.15;
-  background-image:
-    linear-gradient(rgba(60,200,255,.30) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(60,200,255,.30) 1px,transparent 1px);
-  background-size:72px 72px;
-  transform:perspective(700px) rotateX(58deg) translateY(16%) scale(1.6);
-  transform-origin:50% 100%;
-  -webkit-mask-image:linear-gradient(to top,#000,transparent 68%);
-          mask-image:linear-gradient(to top,#000,transparent 68%);
-}
-#amb .scan{position:absolute;left:0;right:0;height:2px;filter:blur(.5px);
-  background:linear-gradient(90deg,transparent,var(--cyan-dim),transparent);
-  opacity:0;animation:scan 11s linear 1.4s infinite}
-#amb .vig{position:absolute;inset:0;
-  background:radial-gradient(120% 92% at 50% 44%,transparent 40%,rgba(0,0,0,.66) 100%)}
-@keyframes scan{0%{top:-2%;opacity:0}8%{opacity:.65}92%{opacity:.5}100%{top:102%;opacity:0}}
+footer{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--text-3)}
+footer button{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--text-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+footer button:hover{color:var(--text);border-color:var(--text-3)}
 
-/* ══ THE CARD ═══════════════════════════════════════════════════
-   Two-layer background trick: padding-box carries the carbon,
-   border-box carries a metallic rim gradient — a real machined
-   edge rather than a flat 1px line. */
-.stage{position:relative;z-index:1;width:100%;max-width:436px;perspective:1400px}
-.card{
-  position:relative;border-radius:22px;border:1px solid transparent;overflow:hidden;
-  background-color:#0c0c10;
-  background-image:
-    /* carbon twill (padding-box) */
-    linear-gradient(27deg,  rgba(255,255,255,.034) 2.5px, transparent 2.5px),
-    linear-gradient(207deg, rgba(255,255,255,.034) 2.5px, transparent 2.5px),
-    linear-gradient(27deg,  rgba(0,0,0,.42) 2.5px, transparent 2.5px),
-    linear-gradient(207deg, rgba(0,0,0,.42) 2.5px, transparent 2.5px),
-    /* metallic rim (border-box) — the only gradient left, and it lives
-       in the 1px border, not across the face */
-    linear-gradient(148deg,
-      rgba(255,255,255,.34) 0%, rgba(255,255,255,.06) 16%,
-      rgba(0,0,0,.5) 44%, rgba(255,255,255,.10) 62%,
-      rgba(255,255,255,.30) 86%, rgba(255,255,255,.14) 100%);
-  background-position:0 2.5px, 5px 0, 0 0, 5px 2.5px, 0 0;
-  background-size:10px 10px,10px 10px,10px 10px,10px 10px,auto;
-  background-origin:padding-box,padding-box,padding-box,padding-box,border-box;
-  background-clip:padding-box,padding-box,padding-box,padding-box,border-box;
-  box-shadow:
-    0 34px 80px rgba(0,0,0,.68),
-    0 2px 0 rgba(0,0,0,.5),
-    var(--bevel);
-  transform-style:preserve-3d;
-  opacity:0;translate:0 18px;animation:rise .8s cubic-bezier(.22,1,.36,1) .06s forwards;
-}
-@keyframes rise{to{opacity:1;translate:none}}
-
-/* grain — kills gradient banding and makes every surface read as material */
-.card::before{
-  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background-image:var(--grain);opacity:.14;mix-blend-mode:overlay;
-}
-/* Specular: a highlight that tracks the pointer, like light on a metal card.
-   At rest it is fully off (--spec:0) so the face is flat, even carbon with no
-   top-to-bottom falloff. It only exists while a mouse is actually over the
-   card — on a phone, which is where this gets scanned, it never appears. */
-.card::after{
-  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
-  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),
-    rgba(255,255,255,.09), rgba(255,255,255,.025) 34%, transparent 62%);
-  opacity:var(--spec,0);transition:opacity .35s ease;
-}
-
-/* ── top rail: brushed steel plate with engraved lettering ── */
-.rail{
-  position:relative;z-index:2;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 1px 0 rgba(255,255,255,.035);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--text-3);text-shadow:0 1px 0 rgba(0,0,0,.8);
-}
-.rail b{color:var(--accent);font-weight:500;text-shadow:0 0 10px var(--accent-glow)}
-.rail .live{display:inline-flex;align-items:center;gap:7px;color:var(--text-2)}
-.rail .dot{width:6px;height:6px;border-radius:50%;background:var(--green);
-  box-shadow:0 0 9px var(--green),0 0 2px #fff inset;animation:blink 2.6s ease infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.32}}
-
-/* ── identity ── */
-.id{position:relative;z-index:2;padding:30px 26px 24px;display:flex;gap:20px;align-items:center}
-
-/* machined bezel: a conic gradient ring masked to an annulus */
-.mark{flex:0 0 auto;width:100px;height:100px;position:relative}
-.mark::before{
-  content:"";position:absolute;inset:-7px;border-radius:50%;
-  background:conic-gradient(from 212deg,
-    #34343f, #9a9aab 9%, #1d1d24 24%, #6f6f80 40%,
-    #16161c 56%, #b6b6c6 72%, #26262f 86%, #34343f);
-  -webkit-mask:radial-gradient(closest-side,transparent 80%,#000 81%);
-          mask:radial-gradient(closest-side,transparent 80%,#000 81%);
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,.7));
-}
-.mark::after{
-  content:"";position:absolute;inset:-1px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%, rgba(60,200,255,.16), transparent 68%);
-}
-.mark > .jv-reactor{position:relative;z-index:1}
-
-/* ══ THE REACTOR ═══════════════════════════════════════════════
-   Lifted from the hero of rygarlabs.com — same geometry, same nine
-   layers, same speeds (21s / 17s / 11s / 8s / 23s / 19s / 10.5s and a
-   2.1s core pulse). Two deliberate deviations, both forced by scale:
-
-   1. Every glow radius is multiplied by ~0.28. The originals (34px
-      wrapper, 16/44px core) were authored for a 360px element; at
-      100px they bloom past the card edge and wash out the carbon.
-   2. Entry delay 1.1s → 0.3s. On the site the reactor waits for the
-      boot sequence; the card has no boot sequence to wait for.
-
-   Everything else is byte-for-byte what the site runs. */
-.jv-reactor{position:relative;width:100%;height:100%;opacity:0;transform:scale(.35);
-  animation:jvReactorIn 1.4s cubic-bezier(.2,.8,.2,1) .3s forwards;
-  filter:drop-shadow(0 0 10px rgba(60,200,255,.5))}
-@keyframes jvReactorIn{0%{opacity:0;transform:scale(.35)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
-.jv-reactor svg{width:100%;height:100%;overflow:visible}
-.rc-housing{stroke:var(--jv-cyan);fill:none}
-.rc-ticks{stroke:var(--jv-cyan-bright);transform-box:fill-box;transform-origin:center;animation:jvSpin 21s linear infinite}
-/* counter-rotating gyro arcs */
-.rc-gA{stroke:var(--jv-cyan-bright);fill:none;stroke-width:2.4;stroke-linecap:round;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 2px var(--jv-cyan));animation:jvSpin 17s linear infinite}
-.rc-gB{stroke:var(--jv-cyan);fill:none;stroke-width:2;stroke-linecap:round;transform-box:fill-box;transform-origin:center;opacity:.9;animation:jvSpinR 11s linear infinite}
-.rc-gC{stroke:var(--jv-cyan-bright);fill:none;stroke-width:2;stroke-linecap:round;transform-box:fill-box;transform-origin:center;opacity:.85;animation:jvSpin 8s linear infinite}
-/* mechanical aperture — two counter-rotating hexes */
-.rc-irisA{stroke:var(--jv-cyan);fill:rgba(60,200,255,.05);transform-box:fill-box;transform-origin:center;opacity:.6;animation:jvSpin 23s linear infinite}
-.rc-irisB{stroke:var(--jv-cyan-bright);fill:none;transform-box:fill-box;transform-origin:center;opacity:.5;animation:jvSpinR 19s linear infinite}
-.rc-core{fill:var(--jv-white);filter:drop-shadow(0 0 5px var(--jv-cyan-bright)) drop-shadow(0 0 13px var(--jv-cyan));animation:jvCore 2.1s ease-in-out infinite}
-.rc-spark{fill:var(--jv-cyan-bright);opacity:.85;animation:jvCore 2.1s ease-in-out .4s infinite}
-.rc-ray{stroke:var(--jv-cyan-bright);transform-box:fill-box;transform-origin:center;opacity:.5;animation:jvSpin 10.5s linear infinite}
-@keyframes jvSpin{to{transform:rotate(360deg)}}
-@keyframes jvSpinR{to{transform:rotate(-360deg)}}
-@keyframes jvCore{0%,100%{opacity:.92;r:13px}50%{opacity:1;r:18px}}
-
-.who{min-width:0;flex:1 1 auto}
-.wordmark{font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.03em;
-  color:var(--text-2);margin-bottom:10px;text-shadow:0 1px 0 rgba(0,0,0,.7)}
-/* anodised amber on the Labs half — gradient text with a solid fallback colour */
-.wordmark span{
-  color:var(--accent);
-  background:linear-gradient(180deg,var(--accent-lt),var(--accent) 46%,var(--accent-dk));
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-/* polished-steel nameplate */
-.who h1{
-  font-family:var(--display);font-weight:700;font-size:clamp(28px,7.6vw,33px);
-  line-height:1.06;letter-spacing:-.022em;color:var(--text);
-  background:linear-gradient(176deg,#ffffff 0%,#e9e9f1 32%,#a5a5b6 56%,#dcdce6 74%,#ffffff 100%);
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 1px 0 rgba(0,0,0,.55));
-}
-.who .role{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
-  color:var(--text-3);text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.7)}
-
-.pitch{position:relative;z-index:2;padding:0 26px 22px;color:var(--text-2);font-size:14.5px;line-height:1.62}
-.pitch b{color:var(--text);font-weight:500}
-
-/* ── actions ── */
-.acts{position:relative;z-index:2;padding:0 26px 22px}
-.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
-  font-family:var(--display);font-weight:600;font-size:15.5px;padding:15px 22px;
-  border-radius:13px;border:1px solid transparent;position:relative;overflow:hidden;
-  transition:transform .15s ease,filter .15s ease,border-color .15s ease,box-shadow .15s ease}
-.btn svg{width:17px;height:17px;flex:0 0 auto}
-.btn:active{transform:translateY(1px)}
-
-/* anodised accent — machined billet, lit from above */
-.btn-accent{
-  color:var(--accent-ink);
-  background:linear-gradient(180deg,var(--accent-lt) 0%,var(--accent) 44%,var(--accent-dk) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.6),
-    inset 0 -1px 0 rgba(0,0,0,.3),
-    0 8px 20px rgba(0,0,0,.55),
-    0 2px 6px rgba(0,0,0,.5);
-  text-shadow:0 1px 0 rgba(255,255,255,.28);
-}
-.btn-accent:hover{filter:brightness(1.06);transform:translateY(-1px)}
-/* a slow sheen that travels across the button once every 6s */
-.btn-accent::after{
-  content:"";position:absolute;top:0;bottom:0;width:38%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
-  transform:translateX(-160%) skewX(-18deg);
-  animation:sheen 6s ease-in-out 1.4s infinite;
-}
-@keyframes sheen{0%{transform:translateX(-160%) skewX(-18deg)}
-  22%,100%{transform:translateX(420%) skewX(-18deg)}}
-
-/* tap tiles — carbon plates with machined edges */
-.grid4{margin-top:13px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.tile{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  padding:15px 4px 13px;border-radius:12px;border:1px solid #2c2c37;
-  color:var(--text-2);text-align:center;
-  /* flat gunmetal, no carbon — the four tiles read as one control
-     group sitting under the accent button, not as a second material */
-  background:linear-gradient(180deg,#23232d 0%,#191920 52%,#121217 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.075), 0 5px 14px rgba(0,0,0,.45);
-  transition:border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
-}
-.tile:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 8px 20px rgba(0,0,0,.5), 0 0 18px var(--accent-halo)}
-.tile:active{transform:translateY(0)}
-.tile svg{width:19px;height:19px;stroke:currentColor;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
-.tile span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  text-shadow:0 1px 0 rgba(0,0,0,.8)}
-
-/* ── spec sheet: engraved plate ── */
-.sheet{position:relative;z-index:2;font-family:var(--mono)}
-.sheet-row{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:baseline;
-  padding:13px 26px;position:relative}
-/* hairline that fades at both ends — a scribed line, not a border */
-.sheet-row::before{
-  content:"";position:absolute;top:0;left:22px;right:22px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.09) 22%,rgba(255,255,255,.09) 78%,transparent);
-}
-.sheet-row:first-child::before{
-  left:0;right:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
-}
-.sheet-row dt{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-3);
-  text-shadow:0 1px 0 rgba(0,0,0,.8)}
-.sheet-row dd{font-size:12.5px;color:var(--text-2);line-height:1.6;word-break:break-word}
-.sheet-row dd a{color:var(--accent)}
-.sheet-row dd a:hover{text-decoration:underline}
-.copy{background:linear-gradient(180deg,#20202a,#15151b);border:1px solid #2a2a34;border-radius:7px;
-  color:var(--text-3);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
-  padding:3px 8px;margin-left:8px;vertical-align:1px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
-  transition:border-color .15s ease,color .15s ease}
-.copy:hover{border-color:var(--accent);color:var(--accent)}
-.copy.done{border-color:var(--green);color:var(--green)}
-
-/* ── shipped-work proof ── */
-.proof{position:relative;z-index:2;display:flex;align-items:center;gap:13px;padding:16px 26px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), inset 0 -1px 0 rgba(0,0,0,.5);
-  transition:filter .15s ease}
-.proof:hover{filter:brightness(1.15)}
-.proof-ic{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:1px solid #262630;
-  background:linear-gradient(180deg,#1b1b23,#101015);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 8px rgba(0,0,0,.5);
-  display:flex;align-items:center;justify-content:center}
-.proof-ic i{width:9px;height:9px;border-radius:50%;background:var(--green);
-  box-shadow:0 0 10px var(--green);font-style:normal}
-.proof-txt{flex:1 1 auto;min-width:0}
-.proof-txt b{display:block;font-family:var(--display);font-weight:600;font-size:14.5px;
-  text-shadow:0 1px 0 rgba(0,0,0,.6)}
-.proof-txt span{font-family:var(--mono);font-size:10.5px;color:var(--text-3);letter-spacing:.03em}
-.proof-go{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap;letter-spacing:.05em}
-.proof:hover .proof-go{text-decoration:underline}
-
-/* ── footer: brushed nameplate, etched type ── */
-footer{position:relative;z-index:2;padding:14px 26px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--text-3);text-shadow:0 1px 0 rgba(0,0,0,.85)}
-footer .etch{opacity:.85}
-#shareBtn{background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;
-  text-transform:inherit;padding:0;transition:color .15s ease}
-#shareBtn:hover{color:var(--accent)}
-
-/* ── toast ── */
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:9;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
-  background:linear-gradient(180deg,#1c1c24,#121217);border:1px solid #2a2a34;color:var(--text);
-  padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;
-  transition:opacity .22s ease,transform .22s ease;
-  box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--ink);font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;transition:opacity .2s ease,transform .2s ease;pointer-events:none;max-width:90vw}
 #toast.in{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:380px){
-  .id{padding:26px 20px 20px;gap:15px}
-  .mark{width:84px;height:84px}
-  .pitch,.acts{padding-left:20px;padding-right:20px}
-  .sheet-row,.proof,footer{padding-left:20px;padding-right:20px}
-  .sheet-row{grid-template-columns:66px 1fr;gap:11px}
-  .tile span{font-size:9px;letter-spacing:.06em}
-  footer{font-size:9px;letter-spacing:.1em}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
-  .card{opacity:1;translate:none}
-  #amb .scan,.btn-accent::after{display:none}
-}
+@media (max-width:360px){h1{font-size:38px}.big-orbit{width:78px;height:78px}.tile{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<main class="card">
 
-<div id="amb" aria-hidden="true">
-  <div class="grid"></div>
-  <div class="scan"></div>
-  <div class="vig"></div>
-</div>
-
-<div class="stage">
-<main class="card" id="card">
-
-  <div class="rail brushed">
-    <span>/ <b>01</b> — digital card</span>
-    <span class="live"><i class="dot"></i>available</span>
+  <div class="rail">
+    <a class="brand" href="/"><span class="orbit"><img src="/assets/orbit-logo.svg" alt="" width="36" height="36"/></span>RyGar Labs</a>
+    <span class="live"><i></i>Taking clients</span>
   </div>
 
   <div class="id">
-    <!-- The hero reactor from rygarlabs.com, transplanted whole: housing,
-         tick ring, radial rays, three counter-rotating gyro arcs, the
-         two-hex mechanical aperture, core and spark. Nine moving layers. -->
-    <div class="mark" aria-hidden="true">
-      <div class="jv-reactor">
-        <svg viewBox="0 0 200 200">
-          <circle class="rc-housing" cx="100" cy="100" r="94" stroke-width="1.5"/>
-          <circle class="rc-housing" cx="100" cy="100" r="90" stroke-width="0.6" opacity=".5"/>
-          <circle class="rc-ticks" cx="100" cy="100" r="84" stroke-width="7" stroke-dasharray="1.4 8.2"/>
-          <g class="rc-ray">
-            <line x1="100" y1="8" x2="100" y2="30" stroke-width="2"/>
-            <line x1="100" y1="170" x2="100" y2="192" stroke-width="2"/>
-            <line x1="8" y1="100" x2="30" y2="100" stroke-width="2"/>
-            <line x1="170" y1="100" x2="192" y2="100" stroke-width="2"/>
-            <line x1="34" y1="34" x2="50" y2="50" stroke-width="1.5"/>
-            <line x1="150" y1="150" x2="166" y2="166" stroke-width="1.5"/>
-            <line x1="166" y1="34" x2="150" y2="50" stroke-width="1.5"/>
-            <line x1="50" y1="150" x2="34" y2="166" stroke-width="1.5"/>
-          </g>
-          <!-- counter-rotating gyroscope arcs -->
-          <path class="rc-gA" d="M63 164.1 A74 74 0 1 1 137 164.1"/>
-          <path class="rc-gC" d="M129 49.8 A58 58 0 1 1 71 49.8"/>
-          <g class="rc-gB">
-            <path d="M141.3 115 A44 44 0 0 1 107.6 143.3"/>
-            <path d="M58.7 85 A44 44 0 0 1 92.4 56.7"/>
-          </g>
-          <!-- mechanical aperture: two counter-rotating hexes -->
-          <polygon class="rc-irisA" points="126,100 113,122.5 87,122.5 74,100 87,77.5 113,77.5" stroke-width="1.4"/>
-          <polygon class="rc-irisB" points="119,111 100,122 81,111 81,89 100,78 119,89" stroke-width="1"/>
-          <circle class="rc-housing" cx="100" cy="100" r="22" stroke-width="1"/>
-          <!-- core -->
-          <circle class="rc-core" cx="100" cy="100" r="13"/>
-          <circle class="rc-spark" cx="100" cy="100" r="5"/>
-        </svg>
-      </div>
-    </div>
-    <div class="who">
-      <div class="wordmark">RyGar<span> Labs</span></div>
+    <div class="big-orbit" aria-hidden="true"><img src="/assets/orbit-logo.svg" alt="" width="96" height="96"/></div>
+    <div>
+      <span class="label">Bowling Green, KY</span>
       <h1>Ryan Garcia</h1>
-      <p class="role">Founder · Design &amp; Development</p>
+      <p class="role">Founder, RyGar Labs</p>
     </div>
   </div>
 
-  <p class="pitch">
-    I build <b>custom websites and native iOS apps</b> by hand, and manage Google
-    Business profiles so local companies actually get found. One person, start to finish —
-    you talk to whoever is doing the work.
-  </p>
+  <p class="shift">Machinist by day.<br/><span>Web developer by night.</span></p>
+  <p class="pitch">I build websites for Bowling Green businesses that <b>work the night shift</b>: they answer questions, book the job and take the deposit while you sleep. You deal with me, start to finish.</p>
 
-  <div class="acts">
-    <!-- real .vcf file, not a JS blob: iOS Safari opens the Add-Contact sheet directly -->
-    <a class="btn btn-accent" href="/card/contact.vcf" download="Ryan-Garcia-RyGar-Labs.vcf" id="saveBtn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>
-      </svg>
-      Save to Contacts
-    </a>
+  <!-- real .vcf file, not a JS blob: iOS Safari opens the Add-Contact sheet directly -->
+  <a class="save" href="/card/contact.vcf" download="Ryan-Garcia-RyGar-Labs.vcf" id="saveBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    Save to Contacts
+  </a>
 
-    <nav class="grid4" aria-label="Contact Ryan">
-      <!-- PHONE 1 of 3 — tel: and sms: below. Third copy is in the spec sheet,
-           fourth lives in contact.vcf. Change all four together. -->
-      <a class="tile" href="tel:+16159573351">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>
-        </svg>
-        <span>Call</span>
-      </a>
-      <a class="tile" href="sms:+16159573351">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4.2-.9L3 20.5l1.6-4.5A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
-        </svg>
-        <span>Text</span>
-      </a>
-      <a class="tile" href="mailto:contact@rygarlabs.com?subject=Hello%20from%20your%20card">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2.5 6.5 9.5 6.5 9.5-6.5"/>
-        </svg>
-        <span>Email</span>
-      </a>
-      <!-- Instagram — handle also appears in the Social row of the spec sheet below -->
-      <a class="tile" href="https://instagram.com/rygarlabs" rel="me noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/>
-          <circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/>
-        </svg>
-        <span>Instagram</span>
-      </a>
-    </nav>
-  </div>
+  <nav class="tiles" aria-label="Contact Ryan">
+    <!-- PHONE 1 & 2 of 4: tel: and sms: -->
+    <a class="tile" href="tel:+16159573351"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span>Call</span></a>
+    <a class="tile" href="sms:+16159573351"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4.2-.9L3 20.5l1.6-4.5A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/></svg><span>Text</span></a>
+    <a class="tile" href="mailto:contact@rygarlabs.com?subject=Hello%20from%20your%20card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2.5 6.5 9.5 6.5 9.5-6.5"/></svg><span>Email</span></a>
+    <a class="tile" href="https://www.instagram.com/rygarlabs/" rel="me noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+  </nav>
+
+  <a class="notif" href="/#demo">
+    <span class="ni"><img src="/assets/orbit-logo.svg" alt=""/></span>
+    <span class="nb">
+      <span class="nt">RyGar Labs <span>now</span></span>
+      <strong>Get a free demo of your website</strong>
+      <span class="nd">Built for your business. No cost, no strings. Tap to start.</span>
+    </span>
+  </a>
 
   <address>
     <dl class="sheet">
-      <div class="sheet-row">
-        <dt>Studio</dt>
-        <dd>RyGar Labs — <a href="https://rygarlabs.com">rygarlabs.com</a></dd>
-      </div>
-      <div class="sheet-row">
-        <dt>Email</dt>
-        <dd><a href="mailto:contact@rygarlabs.com">contact@rygarlabs.com</a><button class="copy" type="button" data-copy="contact@rygarlabs.com">Copy</button></dd>
-      </div>
-      <!-- PHONE 3 of 3 — display text + the copy-chip value -->
-      <div class="sheet-row">
-        <dt>Phone</dt>
-        <dd><a href="tel:+16159573351">(615) 957-3351</a><button class="copy" type="button" data-copy="(615) 957-3351">Copy</button></dd>
-      </div>
-      <div class="sheet-row">
-        <dt>Social</dt>
-        <dd><a href="https://instagram.com/rygarlabs" rel="me noopener">@rygarlabs</a></dd>
-      </div>
-      <div class="sheet-row">
-        <dt>Based</dt>
-        <dd>Bowling Green, Kentucky — remote projects welcome</dd>
-      </div>
-      <div class="sheet-row">
-        <dt>Does</dt>
-        <dd>Websites · iOS apps · Google Business &amp; local SEO</dd>
-      </div>
+      <div class="row"><dt>Website</dt><dd><a href="/">rygarlabs.com</a></dd></div>
+      <div class="row"><dt>Email</dt><dd><a href="mailto:contact@rygarlabs.com">contact@rygarlabs.com</a><button class="copy" type="button" data-copy="contact@rygarlabs.com">Copy</button></dd></div>
+      <!-- PHONE 3 of 4: display text + copy value (4th is contact.vcf) -->
+      <div class="row"><dt>Phone</dt><dd><a href="tel:+16159573351">(615) 957-3351</a><button class="copy" type="button" data-copy="(615) 957-3351">Copy</button></dd></div>
+      <div class="row"><dt>Social</dt><dd><a href="https://www.instagram.com/rygarlabs/" rel="me noopener">@rygarlabs · DM "SITE"</a></dd></div>
+      <div class="row"><dt>Based</dt><dd>Bowling Green, Kentucky</dd></div>
     </dl>
   </address>
 
-  <a class="proof brushed" href="https://apps.apple.com/us/app/asideo/id6773941568" rel="noopener">
-    <span class="proof-ic" aria-hidden="true"><i></i></span>
-    <span class="proof-txt">
-      <b>Asideo</b>
-      <span>shipped to the App Store — designed &amp; built solo</span>
-    </span>
-    <span class="proof-go">View ↗</span>
+  <a class="also" href="https://apps.apple.com/us/app/asideo/id6773941568" rel="noopener">
+    <span>Also built after hours: <b>Asideo</b>, on the App Store</span>
+    <span>View ↗</span>
   </a>
 
-  <footer class="brushed">
-    <span class="etch">RGL · Bowling Green KY</span>
+  <footer>
+    <span>RyGar Labs · Bowling Green, KY</span>
     <button id="shareBtn" type="button">Share ↗</button>
   </footer>
-
 </main>
-</div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  var toast = document.getElementById('toast'), t;
-  function say(msg){
-    toast.textContent = msg;
-    toast.classList.add('in');
-    clearTimeout(t);
-    t = setTimeout(function(){ toast.classList.remove('in'); }, 1900);
-  }
+  var toast=document.getElementById('toast'), t;
+  function say(msg){ toast.textContent=msg; toast.classList.add('in'); clearTimeout(t); t=setTimeout(function(){toast.classList.remove('in')},1900); }
 
-  // copy chips — clipboard where allowed, execCommand where not
+  // copy chips: clipboard where allowed, execCommand where not
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var val = btn.getAttribute('data-copy');
-      var done = function(){
-        btn.textContent = 'Copied';
-        btn.classList.add('done');
-        say('Copied ' + val);
-        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
-      };
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(val).then(done, function(){ say(val); });
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = val; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      var val=btn.getAttribute('data-copy');
+      var done=function(){ btn.textContent='Copied'; btn.classList.add('done'); say('Copied '+val); setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done')},1800); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(val).then(done,function(){say(val)}); }
+      else{
+        var ta=document.createElement('textarea'); ta.value=val; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch(e) { say(val); }
+        try{document.execCommand('copy');done();}catch(e){say(val);}
         document.body.removeChild(ta);
       }
     });
   });
 
-  // share — native sheet on mobile, copied link on desktop
+  // share: native sheet on mobile, copied link on desktop
   document.getElementById('shareBtn').addEventListener('click', function(){
-    var data = { title:'Ryan Garcia — RyGar Labs', text:'Websites, iOS apps, and Google Business management.', url:location.href };
+    var data={title:'Ryan Garcia | RyGar Labs',text:'Websites for Bowling Green businesses that work the night shift.',url:location.href};
     if(navigator.share){ navigator.share(data).catch(function(){}); }
-    else if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(location.href).then(function(){ say('Link copied'); });
-    } else { say(location.href); }
+    else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(location.href).then(function(){say('Link copied')}); }
+    else{ say(location.href); }
   });
 
   // the vCard is a real file; this only confirms the tap landed
   document.getElementById('saveBtn').addEventListener('click', function(){ say('Opening contact card…'); });
-
-  // ── specular + tilt: the card catches light and leans toward the pointer.
-  //    Pointer-only (skipped on touch) and off entirely for reduced motion.
-  var card = document.getElementById('card');
-  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var fine   = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if(card && fine && !reduce){
-    var raf = 0, px = 50, py = 0, tx = 0, ty = 0;
-    card.addEventListener('pointermove', function(e){
-      var r = card.getBoundingClientRect();
-      px = ((e.clientX - r.left) / r.width) * 100;
-      py = ((e.clientY - r.top) / r.height) * 100;
-      tx = ((e.clientY - r.top) / r.height - .5) * -4.2;   // rotateX
-      ty = ((e.clientX - r.left) / r.width - .5) *  5.2;   // rotateY
-      if(!raf) raf = requestAnimationFrame(apply);
-    });
-    card.addEventListener('pointerenter', function(){ card.style.setProperty('--spec', '1'); });
-    card.addEventListener('pointerleave', function(){
-      card.style.setProperty('--spec', '0');
-      px = 50; py = 50; tx = 0; ty = 0;
-      if(!raf) raf = requestAnimationFrame(apply);
-    });
-    function apply(){
-      raf = 0;
-      card.style.setProperty('--mx', px.toFixed(1) + '%');
-      card.style.setProperty('--my', py.toFixed(1) + '%');
-      card.style.transform = 'rotateX(' + tx.toFixed(2) + 'deg) rotateY(' + ty.toFixed(2) + 'deg)';
-    }
-    card.style.transition = 'transform .35s cubic-bezier(.22,1,.36,1)';
-  }
 })();
 </script>
-
 </body>
 </html>
