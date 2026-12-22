@@ -294,6 +294,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,8,12,.82);backdrop-filter
 .bcard:hover{border-color:#2c3a48}
 .bcard .label{color:var(--text-3);font-size:12px;display:block;margin-bottom:16px}
 .bcard h3{font-size:25px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-bottom:10px}
+.bmore{display:inline-block;margin-top:18px;padding:6px 0;font-weight:700;color:var(--amber)}
+.bmore:hover{color:var(--amber-hi)}
 .bcard p{color:var(--text-2);font-size:16px}
 @media (max-width:900px){.builds-grid{grid-template-columns:1fr}}
 
@@ -608,9 +610,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <h2 class="h-lg rv">Built for your trade. <span class="amb">Not from a template.</span></h2>
     </div>
     <div class="builds-grid">
-      <div class="bcard rv"><span class="label">Sample 01</span><h3>Home &amp; Local Services</h3><p>A premium look with custom hero artwork, built to look sharp on every screen.</p></div>
-      <div class="bcard rv"><span class="label">Sample 02</span><h3>Auto Shops</h3><p>Bold artwork that moves as you scroll, glowing effects and a crisp, cleaned-up logo.</p></div>
-      <div class="bcard rv"><span class="label">Sample 03</span><h3>Food Trucks &amp; Restaurants</h3><p>Hand-painted style with a book-by-text form, so customers can reach you in one tap.</p></div>
+      <div class="bcard rv"><span class="label">Sample 01</span><h3>Home &amp; Local Services</h3><p>A premium look with custom hero artwork, built to look sharp on every screen.</p><a class="bmore" href="/websites-for-home-services/">Home service websites <span class="arrow">→</span></a></div>
+      <div class="bcard rv"><span class="label">Sample 02</span><h3>Auto Shops</h3><p>Bold artwork that moves as you scroll, glowing effects and a crisp, cleaned-up logo.</p><a class="bmore" href="/websites-for-auto-shops/">Auto shop websites <span class="arrow">→</span></a></div>
+      <div class="bcard rv"><span class="label">Sample 03</span><h3>Food Trucks &amp; Restaurants</h3><p>Hand-painted style with a book-by-text form, so customers can reach you in one tap.</p><a class="bmore" href="/websites-for-food-trucks/">Food truck websites <span class="arrow">→</span></a></div>
     </div>
   </div>
 </section>
@@ -824,7 +826,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <input type="hidden" name="from_name" value="RyGar Labs — Free demo request"/>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
       <div class="qgrid">
-        <div class="field"><label for="q-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="q-business" name="business" type="text" required autocomplete="organization" placeholder="e.g. Smitty's Auto Glass"/></div>
+        <div class="field"><label for="q-business">Business name <span class="req" aria-hidden="true">*</span></label><input id="q-business" name="business" type="text" required autocomplete="organization" placeholder="Your business name"/></div>
         <div class="field"><label for="q-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="q-name" name="name" type="text" required autocomplete="name" placeholder="Who I'll be talking to"/></div>
         <div class="field"><label for="q-email">Email <span class="req" aria-hidden="true">*</span></label><input id="q-email" name="email" type="email" required autocomplete="email" placeholder="Where I'll send your demo"/></div>
         <div class="field"><label for="q-phone">Phone <span class="opt">(optional)</span></label><input id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="If you'd rather I call"/></div>
