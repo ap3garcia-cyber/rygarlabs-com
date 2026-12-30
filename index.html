@@ -356,6 +356,11 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,8,12,.82);backdrop-filter
 .cost-mo b{color:var(--amber)}
 .cost-note{font-family:var(--mono);font-size:12.5px;color:var(--text-3);margin-top:10px!important;line-height:1.5}
 .pcard ul{flex:0 0 auto}
+.have{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;background:var(--cream);color:var(--ink);border-radius:24px;padding:36px;margin-bottom:18px}
+.have h3{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:12px}
+.have p{color:#4a525c;font-size:18px;margin-bottom:22px}
+.have ul{list-style:none;border-top:2px solid var(--ink)}.have li{padding:13px 0;border-bottom:1px solid #d5cdbc;font-weight:600}
+@media (max-width:900px){.have{grid-template-columns:1fr;padding:28px;gap:26px}}
 .care{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;background:var(--bg-2);border:1px solid var(--amber);border-radius:24px;padding:36px;margin-bottom:18px}
 .care-head .label{display:block;margin-bottom:12px}
 .care-head h3{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:14px}
@@ -729,6 +734,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       </ul>
     </div>
 
+    <div class="have rv" id="existing-site">
+      <div>
+        <h3>Already have a website?</h3>
+        <p>I look after sites I didn’t build, too. It starts with a free checkup: I test your site, then send you a plain report of what’s working and what to fix first.</p>
+        <a class="btn btn-amber" href="/website-maintenance/">See website maintenance <span class="arrow">→</span></a>
+      </div>
+      <ul><li>A checkup every month</li><li>Small edits, updates and backups</li><li>Forms and phone links tested</li><li>One flat monthly price</li></ul>
+    </div>
+
     <div class="extra">
       <div class="xbox rv">
         <span class="label" style="display:block;margin-bottom:12px">When you're ready</span>
@@ -865,6 +879,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <a href="https://www.instagram.com/rygarlabs/" target="_blank" rel="noopener">@rygarlabs</a>
       <a href="tel:+12708835539">(270) 883-5539</a>
       <a href="mailto:contact@rygarlabs.com">contact@rygarlabs.com</a>
+      <a href="/website-maintenance/">Website maintenance</a>
       <a href="/areas-i-serve/">Bowling Green, KY &amp; nearby</a>
       <span>© 2026</span>
     </div>
