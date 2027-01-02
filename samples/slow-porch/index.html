@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slow Porch | Sample contractor site by RyGar Labs</title><meta name="description" content="A sample contractor website by RyGar Labs. Customers answer five questions and get a price range on the spot. The company is invented."><link rel="icon" href="img/mark.svg" type="image/svg+xml"><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://rygarlabs.com/samples/slow-porch/"><meta property="og:image" content="https://rygarlabs.com/samples/slow-porch/preview.webp"><style>@font-face{font-family:"Marcellus";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/marcellus.woff2) format("woff2")}@font-face{font-family:"Fraunces";font-weight:300;font-style:italic;font-display:swap;src:url(fonts/fraunces-i.woff2) format("woff2")}@font-face{font-family:"Jost";font-weight:300;font-style:normal;font-display:swap;src:url(fonts/jost-300.woff2) format("woff2")}@font-face{font-family:"Jost";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/jost-400.woff2) format("woff2")}@font-face{font-family:"Jost";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jost-500.woff2) format("woff2")}
+/* ============ TOKENS ============ */
+:root{
+  --forest-950:#1f1611;
+  --forest-900:#2b1e16;
+  --forest-800:#3b291d;
+  --forest-700:#543b2a;
+  --forest:#7a563a;
+  --forest-300:#a98766;
+  --gold-300:#bfe3df;
+  --gold:#8fc9c4;
+  --gold-600:#2c716d;
+  --cream:#f1f4f1;
+  --paper:#fafbf9;
+  --ink:#211812;
+  --char:#17100c;
+  --muted:#6b5f56;
+  --line:rgba(122,86,58,.18);
+  --shadow:0 30px 70px -30px rgba(31,22,17,.45);
+  --display:"Marcellus",serif;
+  --accentf:"Fraunces",serif;
+  --body:"Jost",-apple-system,sans-serif;
+  --maxw:1280px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);background:var(--paper);color:var(--ink);
+  line-height:1.6;overflow-x:hidden;font-weight:300;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--body);font-weight:500;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-600)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.06;letter-spacing:-.01em}
+.serif-accent{font-family:var(--accentf);font-style:italic;font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--body);font-weight:500;font-size:.92rem;letter-spacing:.02em;padding:1.05em 1.8em;border-radius:2px;cursor:pointer;border:1px solid transparent;transition:.35s cubic-bezier(.2,.7,.2,1);position:relative;overflow:hidden}
+.btn svg{width:1.05em;height:1.05em}
+.btn-gold{background:linear-gradient(110deg,var(--gold-300),var(--gold));color:var(--forest-950);box-shadow:0 10px 30px -10px rgba(44,113,109,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(44,113,109,.75)}
+.btn-ghost{background:transparent;border-color:rgba(241,244,241,.35);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-300)}
+.btn-dark{background:var(--forest-900);color:var(--cream)}
+.btn-dark:hover{background:var(--forest-800);transform:translateY(-2px)}
+
+/* ============ GRAIN ============ */
+.grain{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.04;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ============ HEADER ============ */
+.topbar{background:var(--forest-950);color:var(--cream);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.topbar a{color:var(--gold-300);font-weight:500;white-space:nowrap}
+.topbar .areas{opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header{position:sticky;top:0;z-index:1000;transition:.4s ease}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:84px;transition:.4s ease}
+.brand{display:flex;align-items:center;gap:13px}
+.brand .mk{width:44px;height:44px;border-radius:50%;background:var(--forest);display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.brand .mk img{width:78%}
+.brand .name{font-family:var(--display);font-size:1.18rem;letter-spacing:.18em;color:var(--cream);line-height:1}
+.brand .name small{display:block;font-family:var(--body);font-size:.56rem;letter-spacing:.42em;color:var(--gold);margin-top:5px;font-weight:500}
+nav.links{display:flex;gap:34px;align-items:center}
+nav.links a{font-size:.83rem;letter-spacing:.08em;color:var(--cream);font-weight:400;text-transform:uppercase;position:relative;opacity:.85;transition:.3s}
+nav.links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:.35s}
+nav.links a:hover{opacity:1}nav.links a:hover::after{width:100%}
+.header-cta{display:flex;align-items:center;gap:18px}
+header.solid{background:rgba(31,22,17,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+header.solid .bar{height:70px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2px;background:var(--cream);transition:.3s}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;margin-top:-122px;padding-top:122px}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg svg{width:100%;height:100%;display:block}
+@keyframes kenburns{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(14,20,10,.4) 0%,rgba(14,20,10,0) 30%,rgba(14,20,10,0) 55%,rgba(11,16,8,.92) 100%)}
+.hero .inner{padding-bottom:9vh;width:100%}
+.hero .eyebrow{color:var(--gold-300);opacity:0;animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1{font-size:clamp(2.9rem,7vw,6.2rem);margin:.22em 0 .35em;max-width:14ch;opacity:0;animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 em{font-family:var(--accentf);font-style:italic;color:var(--gold-300);font-weight:300}
+.hero p.lede{font-size:1.12rem;max-width:46ch;color:rgba(241,244,241,.86);font-weight:300;opacity:0;animation:rise 1s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .acts{display:flex;gap:16px;margin-top:2.4em;flex-wrap:wrap;opacity:0;animation:rise 1s .65s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.55;display:flex;flex-direction:column;align-items:center;gap:9px}
+.scrollcue .l{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--forest-950);color:var(--cream);padding:20px 0;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:46px;animation:scroll 26s linear infinite;font-family:var(--display);font-size:1.1rem;letter-spacing:.16em;text-transform:uppercase}
+.marquee span{display:inline-flex;align-items:center;gap:46px;color:rgba(241,244,241,.85)}
+.marquee b{color:var(--gold);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ============ SECTION SHELL ============ */
+section{position:relative}
+.pad{padding:clamp(72px,11vw,140px) 0}
+.sec-head{max-width:60ch}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:.3em 0 .5em}
+.sec-head p{color:var(--muted);font-size:1.06rem;max-width:54ch}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ============ INTRO / STATS ============ */
+.intro{background:var(--cream)}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.intro blockquote{font-family:var(--accentf);font-style:italic;font-weight:300;font-size:clamp(1.5rem,2.7vw,2.2rem);line-height:1.4;color:var(--forest-800)}
+.intro blockquote b{font-style:normal;color:var(--gold-600)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--cream);padding:30px 26px}
+.stat .n{font-family:var(--display);font-size:2.6rem;color:var(--forest);line-height:1}
+.stat .k{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* ============ SERVICES ============ */
+.services{background:var(--forest-950);color:var(--cream)}
+.services .eyebrow{color:var(--gold-300)}
+.services .sec-head p{color:rgba(241,244,241,.6)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.svc{border:1px solid rgba(255,255,255,.1);padding:38px 32px;transition:.45s;position:relative;background:linear-gradient(160deg,rgba(255,255,255,.025),transparent)}
+.svc:hover{border-color:rgba(143,201,196,.5);transform:translateY(-6px);background:linear-gradient(160deg,rgba(143,201,196,.06),transparent)}
+.svc .num{font-family:var(--accentf);font-style:italic;color:var(--gold);font-size:1rem;opacity:.7}
+.svc h3{font-size:1.55rem;margin:18px 0 14px}
+.svc p{color:rgba(241,244,241,.66);font-size:.96rem}
+.svc .tag{display:inline-block;margin-top:18px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-300);border-top:1px solid rgba(143,201,196,.3);padding-top:14px;width:100%}
+.apps{display:flex;flex-wrap:wrap;gap:14px;margin-top:54px;justify-content:center}
+.apps .chip{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);padding:13px 24px;border-radius:40px;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);transition:.35s}
+.apps .chip:hover{background:var(--gold);color:var(--forest-950);border-color:var(--gold)}
+.apps .chip svg{width:18px;height:18px}
+
+/* ============ GALLERY ============ */
+.gallery{background:var(--paper)}
+.g-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:140px;gap:16px;margin-top:56px}
+.g-item{position:relative;overflow:hidden;cursor:pointer;background:var(--forest-900)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:1.1s cubic-bezier(.2,.7,.2,1)}
+.g-item:hover img{transform:scale(1.07)}
+.g-item .cap{position:absolute;inset:0;background:linear-gradient(0deg,rgba(31,22,17,.88) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:.45s}
+.g-item:hover .cap{opacity:1}
+.g-item .cap .t{font-family:var(--display);color:var(--cream);font-size:1.2rem}
+.g-item .cap .s{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-300);margin-top:6px}
+.ga{grid-column:span 7;grid-row:span 4}
+.gb{grid-column:span 5;grid-row:span 4}
+.gc{grid-column:span 4;grid-row:span 3}
+.gd{grid-column:span 4;grid-row:span 3}
+.ge{grid-column:span 4;grid-row:span 3}
+.gf{grid-column:span 12;grid-row:span 3}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(18,12,9,.96);display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;box-shadow:var(--shadow)}
+.lightbox .x{position:absolute;top:24px;right:30px;color:var(--cream);font-size:2rem;cursor:pointer;font-family:var(--display)}
+
+/* ============ PROCESS ============ */
+.process{background:var(--forest-900);color:var(--cream)}
+.process .eyebrow{color:var(--gold-300)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border-top:1px solid rgba(255,255,255,.12)}
+.step{padding:42px 28px 42px 0;border-right:1px solid rgba(255,255,255,.12);position:relative}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--accentf);font-style:italic;font-size:3rem;color:var(--gold);line-height:1;opacity:.85}
+.step h4{font-size:1.3rem;margin:18px 0 12px}
+.step p{color:rgba(241,244,241,.62);font-size:.93rem}
+
+/* ============ QUOTE ============ */
+.quote{background:linear-gradient(180deg,var(--cream),var(--paper))}
+.quote-shell{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--paper);border-radius:4px;overflow:hidden}
+.quote-aside{background:var(--forest-950);color:var(--cream);padding:56px 48px;position:relative;overflow:hidden}
+.quote-aside::after{content:"";position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(143,201,196,.18),transparent 70%)}
+.quote-aside .eyebrow{color:var(--gold-300)}
+.quote-aside h2{font-size:2.4rem;margin:.4em 0 .6em}
+.quote-aside p{color:rgba(241,244,241,.72);font-size:.98rem}
+.quote-aside .tool-badge{display:inline-flex;align-items:center;gap:9px;margin-top:28px;background:rgba(143,201,196,.12);border:1px solid rgba(143,201,196,.4);padding:10px 16px;border-radius:40px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-300)}
+.quote-aside .tool-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-300);box-shadow:0 0 0 0 rgba(191,227,223,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(191,227,223,.6)}70%{box-shadow:0 0 0 9px rgba(191,227,223,0)}100%{box-shadow:0 0 0 0 rgba(191,227,223,0)}}
+.quote-aside ul{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.quote-aside ul li{display:flex;gap:12px;font-size:.92rem;color:rgba(241,244,241,.82)}
+.quote-aside ul li svg{width:18px;height:18px;color:var(--gold);flex:none;margin-top:3px}
+
+.quote-form{padding:48px 46px}
+.progress{display:flex;gap:8px;margin-bottom:34px}
+.progress .p{height:3px;flex:1;background:var(--line);border-radius:2px;overflow:hidden}
+.progress .p i{display:block;height:100%;width:0;background:var(--gold);transition:.5s}
+.progress .p.done i{width:100%}
+.qstep{display:none;animation:fade .5s ease}
+.qstep.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.qstep .label{font-family:var(--display);font-size:1.5rem;margin-bottom:6px}
+.qstep .hint{color:var(--muted);font-size:.9rem;margin-bottom:26px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1px solid var(--line);padding:18px 18px;border-radius:3px;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:14px;background:#fff}
+.opt:hover{border-color:var(--forest-300)}
+.opt.sel{border-color:var(--gold);background:rgba(143,201,196,.07);box-shadow:0 0 0 1px var(--gold)}
+.opt{position:relative}
+.opt.sel::after{content:"";position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231f1611' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.btn-dark:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.field.invalid input{border-color:#c0573f;box-shadow:0 0 0 1px #c0573f}
+.field .err{display:none;color:#c0573f;font-size:.78rem;margin-top:7px;letter-spacing:0;text-transform:none}
+.field.invalid .err{display:block}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.recap-box{margin-top:8px;border-top:1px solid var(--line);padding-top:20px}
+.recap-box .rl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.recap-chips{display:flex;flex-wrap:wrap;gap:8px}
+.recap-chips .rc{display:inline-flex;align-items:center;gap:7px;background:var(--cream);border:1px solid var(--line);border-radius:30px;padding:7px 14px;font-size:.82rem;color:var(--forest-800)}
+.recap-chips .rc b{font-weight:500;color:var(--gold-600)}
+.opt .ic{width:38px;height:38px;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--forest);flex:none}
+.opt .ic svg{width:19px;height:19px}
+.opt .ot{display:block;font-weight:500;font-size:.96rem;color:var(--ink)}
+.opt .os{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.field input,.field textarea,.field select{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:3px;font-family:var(--body);font-size:.98rem;background:#fff;color:var(--ink);transition:.3s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.field textarea{resize:vertical;min-height:84px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:14px}
+.qnav .back{background:none;border:0;color:var(--muted);cursor:pointer;font-family:var(--body);font-size:.9rem;letter-spacing:.04em;padding:8px 0}
+.qnav .back:hover{color:var(--forest)}
+.stepper{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);letter-spacing:.1em}
+
+/* result */
+.result{display:none}
+.result.show{display:block;animation:fade .6s ease}
+.result .thinking{display:flex;align-items:center;gap:14px;padding:40px 0;color:var(--forest)}
+.spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.estimate{text-align:center;padding:10px 0 4px}
+.estimate .e-eyebrow{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-600)}
+.estimate .e-range{font-family:var(--display);font-size:clamp(2.4rem,6vw,3.6rem);color:var(--forest-800);margin:14px 0 6px;line-height:1}
+.estimate .e-sub{color:var(--muted);font-size:.9rem}
+.estimate .e-summary{margin:26px auto;max-width:52ch;color:var(--forest-800);font-size:1rem;font-family:var(--accentf);font-style:italic;font-weight:300;font-size:1.18rem;line-height:1.5}
+.lineitems{border:1px solid var(--line);border-radius:3px;margin:24px 0;text-align:left}
+.lineitems .li{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:.92rem}
+.lineitems .li:last-child{border-bottom:0}
+.lineitems .li span:first-child{color:var(--forest-800)}
+.lineitems .li span:last-child{color:var(--muted);font-weight:500}
+.rec{background:var(--forest-950);color:var(--cream);padding:20px 24px;border-radius:3px;margin:20px 0;display:flex;gap:14px;align-items:flex-start}
+.rec svg{width:20px;height:20px;color:var(--gold-300);flex:none;margin-top:2px}
+.rec .rt{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-300);margin-bottom:6px}
+.rec p{font-size:.92rem;color:rgba(241,244,241,.82)}
+.send-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.send-row .btn{flex:1;justify-content:center;min-width:160px}
+.fineprint{font-size:.76rem;color:var(--muted);margin-top:20px;line-height:1.5}
+
+/* ============ ABOUT ============ */
+.about{background:var(--forest-950);color:var(--cream);overflow:hidden}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about .eyebrow{color:var(--gold-300)}
+.about h2{font-size:clamp(2rem,4vw,3rem);margin:.3em 0 .6em}
+.about p{color:rgba(241,244,241,.74);margin-bottom:18px;font-size:1.02rem}
+.about .sig{font-family:var(--accentf);font-style:italic;font-size:1.5rem;color:var(--gold-300);margin-top:24px}
+.about .sig small{display:block;font-family:var(--body);font-style:normal;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(241,244,241,.5);margin-top:6px}
+.about-img{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img .frame{position:absolute;inset:14px;border:1px solid rgba(191,227,223,.4);pointer-events:none}
+
+/* ============ CTA ============ */
+.cta{background:var(--gold);color:var(--forest-950);text-align:center}
+.cta h2{font-size:clamp(2.2rem,5vw,4rem);max-width:18ch;margin:0 auto .3em}
+.cta p{max-width:46ch;margin:0 auto 2em;font-size:1.08rem;color:var(--forest-900)}
+.cta .acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ============ FOOTER ============ */
+footer{background:var(--forest-950);color:var(--cream);padding:80px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px}
+.foot-grid h5{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500;font-family:var(--body)}
+.foot-grid a,.foot-grid p{color:rgba(241,244,241,.66);font-size:.92rem;display:block;margin-bottom:11px;transition:.3s}
+.foot-grid a:hover{color:var(--gold-300)}
+.foot-brand .brand{margin-bottom:20px}
+.foot-brand .blurb{font-size:.92rem;color:rgba(241,244,241,.6);max-width:34ch}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:60px;padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:.8rem;color:rgba(241,244,241,.45)}
+.foot-bottom a{color:var(--gold-300)}
+
+/* ============ MOBILE ============ */
+.mobile-menu{position:fixed;inset:0;z-index:1500;background:var(--forest-950);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;transform:translateY(-100%);transition:.5s cubic-bezier(.2,.7,.2,1)}
+.mobile-menu.open{transform:none}
+.mobile-menu a{font-family:var(--display);font-size:1.8rem;color:var(--cream);letter-spacing:.05em}
+.mobile-menu .close{position:absolute;top:26px;right:30px;font-size:2.4rem;color:var(--cream);background:none;border:0;font-family:var(--display)}
+
+@media(max-width:1024px){
+  .intro-grid,.about-grid{grid-template-columns:1fr;gap:40px}
+  .quote-shell{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding:34px 20px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .wrap{padding:0 20px}
+  nav.links,.header-cta .btn{display:none}
+  .burger{display:flex}
+  .header-cta{gap:0}
+  .topbar .areas{display:none}
+  .topbar .wrap{justify-content:center;gap:0}
+  .svc-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:1fr;grid-auto-rows:220px}
+  .ga,.gb,.gc,.gd,.ge,.gf{grid-column:span 1;grid-row:span 1}
+  .quote-form,.quote-aside{padding:34px 24px}
+  .opts{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(2.5rem,11vw,4rem)}
+}
+
+html{scroll-padding-top:80px}.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.hero::before{background:linear-gradient(90deg,rgba(23,16,12,.86) 0%,rgba(23,16,12,.62) 42%,rgba(23,16,12,.08) 78%),linear-gradient(180deg,rgba(23,16,12,.72) 0%,rgba(23,16,12,0) 26%,rgba(23,16,12,0) 60%,rgba(23,16,12,.78) 100%)}
+.hero h1{max-width:none;text-wrap:balance}.hero p.lede{color:rgba(241,244,241,.94);font-weight:400}body,.svc p,.step p,.quote-aside p{font-weight:400}
+.svc p,.step p,.services .sec-head p{color:rgba(241,244,241,.8)}.foot-grid a,.foot-grid p,.foot-brand .blurb{color:rgba(241,244,241,.8)}.foot-bottom{color:rgba(241,244,241,.7)}.topbar .areas{opacity:.85}
+.topbar,.eyebrow,.svc .tag,.stat .k,.g-item .cap .s,.field label,.quote-aside .tool-badge,.estimate .e-eyebrow,.rec .rt,.recap-box .rl,.foot-grid h5,.about .sig small,nav.links a,.apps .chip{letter-spacing:.02em;text-transform:none}
+.eyebrow{font-size:1rem}.topbar{font-size:.92rem}.stat .k,.svc .tag,.g-item .cap .s{font-size:.95rem}.field label,.foot-grid h5{font-size:1rem}.opt .os,.qstep .hint,.fineprint,.stepper{font-size:.92rem}.about .sig small,.recap-box .rl,.rec .rt,.estimate .e-eyebrow,.quote-aside .tool-badge{font-size:.95rem}nav.links a{font-size:1rem}
+.mobile-menu{visibility:hidden}.mobile-menu.open{visibility:visible}.brand .name{letter-spacing:.02em;font-size:1.5rem}.brand .name small{letter-spacing:.02em;font-size:.86rem;margin-top:4px}.brand .mk{background:none;box-shadow:none}.brand .mk img{width:100%}
+.g-item{border:0;padding:0;text-align:left;font:inherit;display:block}.g-item .cap{opacity:1;background:linear-gradient(0deg,rgba(31,22,17,.9) 0%,transparent 48%)}.g-item:focus-visible,.opt:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #2c716d;outline-offset:3px}.hero :focus-visible,.services :focus-visible,.process :focus-visible,footer :focus-visible,header :focus-visible{outline-color:#bfe3df}
+.lightbox .x{background:none;border:0;min-width:44px;min-height:44px}.qnav .back,.result .back{min-height:44px;background:none;border:0;cursor:pointer;font:400 1rem var(--body);color:var(--muted)}
+.sent{margin-top:18px;border-left:3px solid var(--gold);padding:14px 18px;background:#e9f3f1;white-space:pre-line;font-size:.98rem}.sent b{display:block;font-weight:500;margin-bottom:6px}.lineitems .li span:last-child{color:var(--ink);text-align:right}.foot-bottom a{display:inline}.foot-grid a.brand{display:flex}
+@media(max-width:768px){.hero{min-height:92vh}.hero .bg img{object-position:34% 50%}.hero::before{background:linear-gradient(180deg,rgba(23,16,12,.8) 0%,rgba(23,16,12,.3) 30%,rgba(23,16,12,.72) 62%,rgba(23,16,12,.94) 100%)}.scrollcue{display:none}.g-grid{grid-auto-rows:250px}.topbar .wrap{justify-content:space-between}.foot-grid{gap:34px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.marquee .track{animation:none}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="rg-strip"><p>Sample by <a href="../../">RyGar Labs</a>. The business is invented.</p><a class="rg-cta" href="../../#demo">Get a free demo</a></div>
+<style>.rg-strip{position:relative;z-index:95;background:#05080c;color:#d5dae1;font:400 14px/1.35 system-ui,sans-serif;letter-spacing:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px clamp(16px,3.2vw,40px)}.rg-strip p{margin:0;font-size:14px;color:#d5dae1}.rg-strip a{display:inline-block;padding:5px 0;color:#fff;text-decoration:underline;text-underline-offset:3px}.rg-strip .rg-cta{color:#efb468;font-weight:600;white-space:nowrap;flex:none}@media(max-width:560px){.rg-strip,.rg-strip p{font-size:12.5px}}</style><div class="grain"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="areas">Screening porches all over the county. Spring installs are booking now.</div>
+    <a href="#quote">Call or Text&nbsp; (270) 555-0163</a>
+  </div>
+</div>
+
+<header id="header">
+  <div class="wrap bar">
+    <a href="#top" class="brand">
+      <span class="mk"><img src="img/mark.svg" alt=""></span>
+      <span class="name">Slow Porch<small>Screens for porches and patios</small></span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Our Work</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#quote">Get a price</a>
+    </nav>
+    <div class="header-cta">
+      <a href="#quote" class="btn btn-gold">See my price</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" id="closeMenu" aria-label="Close menu">×</button>
+  <a href="#services">Services</a>
+  <a href="#gallery">Our Work</a>
+  <a href="#process">Process</a>
+  <a href="#about">About</a>
+  <a href="#quote">Get a price</a>
+  <a href="#quote" style="color:var(--gold-300);font-size:1.1rem">Call or Text (270) 555-0163</a>
+</div>
+
+<section class="hero" id="top">
+   <div class="bg"><img src="img/hero.webp" alt="Screened porch with a dark wood ceiling, a stone fireplace and blue cushions" width="1390" height="860" fetchpriority="high"></div>
+  <div class="wrap inner">
+    <div class="eyebrow">Porch and patio screens, built to fit</div>
+    <h1>Keep the breeze.<br><em>Lose the bugs.</em></h1>
+    <p class="lede">Supper outside in July, with nothing landing in the potato salad. We measure, build and hang screens that fit your porch and nobody else’s.</p>
+    <div class="acts">
+      <a href="#quote" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        See my price
+      </a>
+      <a href="#quote" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call or text us
+      </a>
+    </div>
+  </div>
+  <div class="scrollcue"><span>Scroll</span><span class="l"></span></div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    <span><b>Porches</b> Patios <b>Gables</b> Decks <b>Windows</b> Garages <b>Pergolas</b> Pool houses&nbsp;</span>
+    <span><b>Porches</b> Patios <b>Gables</b> Decks <b>Windows</b> Garages <b>Pergolas</b> Pool houses&nbsp;</span>
+  </div>
+</div>
+
+<section class="intro pad">
+  <div class="wrap intro-grid">
+    <div class="reveal">
+      
+      <blockquote style="margin-top:24px">You already paid for the porch. <b>Screens</b> are how you get to use it in June.</blockquote>
+    </div>
+    <div class="stats reveal d1">
+      <div class="stat"><div class="n">5</div><div class="k">questions to a price</div></div>
+      <div class="stat"><div class="n">1 day</div><div class="k">to hang most porches</div></div>
+      <div class="stat"><div class="n">90%</div><div class="k">of the sun blocked by solar mesh</div></div>
+      <div class="stat"><div class="n">0</div><div class="k">mosquitoes invited</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services pad" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What we hang</div>
+      <h2>Three kinds of screen. One will suit you.</h2>
+      <p>Some go up and down with a button. Some stay put. Some are mostly there to beat the four o’clock sun.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        
+        <h3>Motorized screens</h3>
+        <p>Press a button and they come down. Press it again and the porch is wide open. They roll up into a housing you’ll forget is there.</p>
+        <span class="tag">Good for wide openings and big views</span>
+      </div>
+      <div class="svc reveal d1">
+        
+        <h3>Fixed screens</h3>
+        <p>Tight mesh on a painted frame, up all year. This is the classic porch, with a door that closes behind the dog.</p>
+        <span class="tag">Good for porches, gables and decks</span>
+      </div>
+      <div class="svc reveal d2">
+        
+        <h3>Solar screens</h3>
+        <p>A darker, denser mesh that takes the heat and glare out of a west-facing porch. You can see out. The neighbors can’t see in.</p>
+        <span class="tag">Good for afternoon sun and close neighbors</span>
+      </div>
+    </div>
+    <div class="apps">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>Porches</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V10h14v11M5 10l7-5 7 5"/></svg>Patios</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16"/></svg>Windows</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21V9l9-5 9 5v12M3 9h18M7 21v-7h10v7"/></svg>Garages</span>
+    </div>
+  </div>
+</section>
+
+<section class="gallery pad" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Recent porches</div>
+      <h2>Go ahead, pick a chair.</h2>
+      <p>Stock photos hold these spots for now. On your site they’d be your own jobs. Tap one to see it bigger.</p>
+    </div>
+    <div class="g-grid"><button type="button" class="g-item ga reveal" data-full="img/pool.webp"><img src="img/pool.webp" alt="White house with a screened gable porch above a pool" loading="lazy"><span class="cap"><span class="t">Gable porch over the pool</span><span class="s">Fixed screens</span></span></button><button type="button" class="g-item gb reveal" data-full="img/corner.webp"><img src="img/corner.webp" alt="Screened corner porch with red cushions, mesh catching the sun" loading="lazy"><span class="cap"><span class="t">Corner porch</span><span class="s">Solar screens, two sides</span></span></button><button type="button" class="g-item gc reveal" data-full="img/dining.webp"><img src="img/dining.webp" alt="Screened porch with a vaulted cedar ceiling and a round table" loading="lazy"><span class="cap"><span class="t">Cedar dining porch</span><span class="s">Fixed screens and a door</span></span></button><button type="button" class="g-item gd reveal" data-full="img/new.webp"><img src="img/new.webp" alt="New covered porch with open bays" loading="lazy"><span class="cap"><span class="t">New build</span><span class="s">Measured, screens on order</span></span></button><button type="button" class="g-item ge reveal" data-full="img/pergola.webp"><img src="img/pergola.webp" alt="Dining table under a black steel pergola" loading="lazy"><span class="cap"><span class="t">Pergola</span><span class="s">Motorized screens next</span></span></button><button type="button" class="g-item gf reveal" data-full="img/yard.webp"><img src="img/yard.webp" alt="Backyard with a pool and a stone patio" loading="lazy"><span class="cap"><span class="t">Poolside patio</span><span class="s">On the calendar for spring</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="process pad" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">How it goes</div>
+      <h2>Four steps, and you only cook for one.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h4>You ask</h4><p>Call, text, or use the price tool below. Five questions and you’ll know the range.</p></div>
+      <div class="step reveal d1"><div class="n">02</div><h4>We measure</h4><p>Every opening, to the eighth of an inch, because no porch is square. You pick the mesh and the color.</p></div>
+      <div class="step reveal d2"><div class="n">03</div><h4>We build</h4><p>Your frames get cut and stretched in the shop, not on your lawn.</p></div>
+      <div class="step reveal d3"><div class="n">04</div><h4>You sit down</h4><p>Most porches take a day. We sweep up, show you the remote and get out of your chair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote pad" id="quote">
+  <div class="wrap">
+    <div class="quote-shell reveal">
+            <div class="quote-aside">
+        <div class="eyebrow">Price tool</div>
+        <h2>Know the price before anyone comes out.</h2>
+        <p>Answer five quick questions and the range shows up right here. Nobody has to call you first.</p>
+        <div class="tool-badge"><span class="dot"></span> Free, takes about a minute</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>A real range, not “call for pricing”</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Help picking a screen if you’re not sure</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>One tap sends it to the owner’s phone</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>The final price comes after we measure</li>
+        </ul>
+      </div>
+
+            <div class="quote-form">
+        <div class="progress" id="progress">
+          <div class="p"><i></i></div><div class="p"><i></i></div><div class="p"><i></i></div><div class="p"><i></i></div><div class="p"><i></i></div>
+        </div>
+
+        <div id="wizard">
+                    <div class="qstep active" data-step="0">
+            <div class="label">What are we screening?</div>
+            <div class="hint">Pick the one that’s bugging you.</div>
+            <div class="opts" data-group="project">
+              <div class="opt" data-value="Porch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></span><span><span class="ot">Porch</span><span class="os">Covered porch</span></span></div>
+              <div class="opt" data-value="Patio"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V10h14v11M5 10l7-5 7 5"/></svg></span><span><span class="ot">Patio / Deck</span><span class="os">Open-air space</span></span></div>
+              <div class="opt" data-value="Windows"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16"/></svg></span><span><span class="ot">Windows</span><span class="os">Solar / fixed screens</span></span></div>
+              <div class="opt" data-value="Garage"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21V9l9-5 9 5v12M3 9h18M7 21v-7h10v7"/></svg></span><span><span class="ot">Garage</span><span class="os">Screen the opening</span></span></div>
+            </div>
+          </div>
+
+                    <div class="qstep" data-step="1">
+            <div class="label">Which type of screen?</div>
+            <div class="hint">Not sure? Choose "Help me decide" and we’ll pick one for you.</div>
+            <div class="opts" data-group="screen">
+              <div class="opt" data-value="Motorized"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></span><span><span class="ot">Motorized</span><span class="os">Retractable, remote</span></span></div>
+              <div class="opt" data-value="Fixed"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16"/></svg></span><span><span class="ot">Fixed / Panel</span><span class="os">Up all year</span></span></div>
+              <div class="opt" data-value="Solar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span><span class="ot">Solar</span><span class="os">Heat &amp; glare block</span></span></div>
+              <div class="opt" data-value="Undecided"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span><span class="ot">Help me decide</span><span class="os">Recommend for me</span></span></div>
+            </div>
+          </div>
+
+                    <div class="qstep" data-step="2">
+            <div class="label">How big is the project?</div>
+            <div class="hint">A guess is fine. We measure it ourselves later.</div>
+            <div class="field">
+              <label for="openings">How many openings?</label>
+              <select id="openings">
+                <option value="1">1 opening</option>
+                <option value="2" selected>2 openings</option>
+                <option value="3">3 openings</option>
+                <option value="4">4 openings</option>
+                <option value="5">5 openings</option>
+                <option value="6">6 openings</option>
+                <option value="8">7–8 openings</option>
+                <option value="10">9+ openings</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>About how wide is each one?</label>
+              <div class="opts" data-group="size">
+                <div class="opt" data-value="small"><span><span class="ot">Small</span><span class="os">Window / up to ~5 ft wide</span></span></div>
+                <div class="opt" data-value="medium"><span><span class="ot">Medium</span><span class="os">Standard porch bay ~8 ft</span></span></div>
+                <div class="opt" data-value="large"><span><span class="ot">Large</span><span class="os">Wide bay ~12 ft</span></span></div>
+                <div class="opt" data-value="xl"><span><span class="ot">Extra Large</span><span class="os">Full wall / 16 ft+</span></span></div>
+              </div>
+            </div>
+          </div>
+
+                    <div class="qstep" data-step="3">
+            <div class="label">A few details</div>
+            <div class="hint">Tell us anything that helps us picture your space.</div>
+            <div class="field">
+              <label for="loc">What town are you in?</label>
+              <input type="text" id="loc" placeholder="Your town" />
+            </div>
+            <div class="field">
+              <label for="notes">Anything we should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+              <textarea id="notes" placeholder="Back porch, faces west, two big openings and a gable. We have a cat who climbs."></textarea>
+            </div>
+          </div>
+
+                    <div class="qstep" data-step="4">
+            <div class="label">Last one. Who’s this for?</div>
+            <div class="hint">Your price shows on the next screen. This is a sample, so nothing you type is sent or saved.</div>
+            <div class="field"><label for="name">Name</label><input type="text" id="name" placeholder="First &amp; last name" /><div class="err">Add your name</div></div>
+            <div class="row2">
+              <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" placeholder="(270) 555-0100" /><div class="err">Add a number so we can text you back</div></div>
+              <div class="field"><label for="email">Email <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input type="email" id="email" placeholder="you@email.com" /></div>
+            </div>
+            <div id="recap" class="recap-box"></div>
+          </div>
+
+          <div class="qnav">
+            <button class="back" id="backBtn" style="visibility:hidden">Back</button>
+            <div class="stepper" id="stepper">Step 1 of 5</div>
+            <button class="btn btn-dark" id="nextBtn">Continue</button>
+          </div>
+        </div>
+
+                <div class="result" id="result">
+          <div class="thinking" id="thinking"><div class="spinner"></div><div>Adding it up…</div></div>
+          <div id="estimateBody" style="display:none">
+            <div class="estimate">
+              <div class="e-eyebrow">Your price range</div>
+              <div class="e-range" id="eRange">$0</div>
+              <div class="e-sub" id="eSub">Installed, before tax</div>
+              <div class="e-summary" id="eSummary"></div>
+            </div>
+            <div class="rec" id="recBox" style="display:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.6 5.7 21l2.3-7-6-4.6h7.6z"/></svg>
+              <div><div class="rt">What we’d hang</div><p id="recText"></p></div>
+            </div>
+            <div class="lineitems" id="lineItems"></div>
+            <div class="send-row">
+              <a class="btn btn-gold" id="sendText" href="#quote">Text this to the owner</a>
+              <a class="btn btn-dark" id="sendEmail" href="#quote">Email it instead</a>
+            </div>
+            <div id="sent" class="sent" role="status" hidden></div><button class="back" id="restart" style="margin-top:18px">Start over</button>
+            <p class="fineprint" id="fineprint">Sample prices. On your site the tool runs on your own rates, and the final number still comes after you measure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img src="img/chairs.webp" alt="Two woven chairs on a screened porch under string lights" loading="lazy">
+      <div class="frame"></div>
+    </div>
+    <div class="reveal d1">
+      <div class="eyebrow">Who shows up</div>
+      <h2>The one who measures is the one who hangs it.</h2>
+      <p>Slow Porch is a small shop that does one thing. We don’t do roofs, decks or gutters. We do screens, so we’ve seen your kind of porch before.</p>
+      <p>When you call, you get the person who’ll be on your porch with the tape measure. If something sags in year three, you call the same number and the same person comes back.</p>
+      <div class="sig">The owner’s name goes here<small>And a photo, if they’ll hold still for one</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta pad">
+  <div class="wrap reveal">
+    <h2>Supper’s outside tonight.</h2>
+    <p>Well, soon. Get your price now and we’ll come measure this week.</p>
+    <div class="acts">
+      <a href="#quote" class="btn btn-dark">See my price</a>
+      <a href="#quote" class="btn" style="background:var(--forest-950);color:var(--gold-300)">Call or Text (270) 555-0163</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="mk"><img src="img/mark.svg" alt=""></span><span class="name">Slow Porch<small>Screens for porches and patios</small></span></a>
+        <p class="blurb">Screens for porches, patios, windows and garages. Measured, built and hung by the same people.</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <a href="#services">Motorized screens</a>
+        <a href="#services">Fixed screens</a>
+        <a href="#services">Solar screens</a>
+        <a href="#quote">Price tool</a>
+      </div>
+      <div>
+        <h5>Where we work</h5>
+        <p>In town</p><p>Out in the county</p><p>Past that, just ask</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="#quote">(270) 555-0163</a>
+        <a href="#quote">hello@example.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Slow Porch</span>
+      <span><a href="../../">Site by RyGar Labs</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><button type="button" class="x" id="lbClose" aria-label="Close photo">×</button><img id="lbImg" alt=""></div>
+
+<script>
+/* Sample rates. Each business puts in its own. */
+const PRICING = {
+  // Installed cost per square foot of opening, by screen type:
+  perSqFt:        { Motorized: 32, Fixed: 15, Solar: 17 },
+  // Minimum installed cost per opening (covers small jobs):
+  minPerOpening:  { Motorized: 1400, Fixed: 450, Solar: 500 },
+  // One-time add-on per motorized screen for smart/remote automation:
+  automationPerScreen: 350,
+  // Approx square footage per opening by size selection:
+  sqftBySize:     { small: 35, medium: 64, large: 96, xl: 150 },
+  // +/- spread applied to form the displayed range (0.15 = ±15%):
+  rangeSpread: 0.15,
+  currency: '$'
+};
+
+
+const money = n => PRICING.currency + (Math.round(n/10)*10).toLocaleString();
+
+/* ---------- STATE ---------- */
+const DEFAULTS = { project:null, screen:null, size:null, openings:2, loc:'', notes:'', name:'', phone:'', email:'' };
+let answers = {...DEFAULTS};
+let step = 0;
+const TOTAL = 5;
+
+/* ---------- HEADER SCROLL ---------- */
+const header = document.getElementById('header');
+addEventListener('scroll', ()=> header.classList.toggle('solid', scrollY>40));
+
+/* ---------- MOBILE MENU ---------- */
+const mm = document.getElementById('mobileMenu');
+document.getElementById('burger').onclick = ()=> mm.classList.add('open');
+document.getElementById('closeMenu').onclick = ()=> mm.classList.remove('open');
+mm.querySelectorAll('a').forEach(a=> a.onclick=()=> mm.classList.remove('open'));
+
+/* ---------- REVEAL ---------- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- LIGHTBOX ---------- */
+const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg');
+document.querySelectorAll('.g-item').forEach(g=> g.onclick=()=>{ lbImg.src=g.dataset.full; lbImg.alt=g.querySelector('img').alt; lb.classList.add('open'); });
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
+lb.onclick=e=>{ if(e.target===lb) lb.classList.remove('open'); };
+
+/* ---------- OPTION SELECTION ---------- */
+document.querySelectorAll('.opts').forEach(group=>{
+  group.querySelectorAll('.opt').forEach(opt=>{
+    opt.onclick=()=>{
+      group.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      opt.classList.add('sel');
+      answers[group.dataset.group]=opt.dataset.value;
+      updateNav();
+      // auto-advance on single-select step cards (project & screen)
+      if(group.dataset.group==='project'||group.dataset.group==='screen'){
+        setTimeout(()=>go(step+1),260);
+      }
+    };
+  });
+});
+document.getElementById('openings').onchange=e=>{ answers.openings=parseInt(e.target.value); renderRecap(); };
+// live-capture text fields, clear errors, allow Enter to continue
+['loc','notes','name','phone','email'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('input',()=>{ answers[id]=el.value.trim(); el.closest('.field').classList.remove('invalid'); updateNav(); });
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'&&el.tagName!=='TEXTAREA'){ e.preventDefault(); go(step+1); } });
+});
+
+document.querySelectorAll('.opt').forEach(o=>{o.tabIndex=0;o.setAttribute('role','button');o.setAttribute('aria-pressed','false');o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o.click()}})});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');mm.classList.remove('open')}});
+/* ---------- WIZARD NAV ---------- */
+const steps=[...document.querySelectorAll('.qstep')];
+const progress=[...document.querySelectorAll('#progress .p')];
+const backBtn=document.getElementById('backBtn');
+const nextBtn=document.getElementById('nextBtn');
+const stepper=document.getElementById('stepper');
+const REQUIRED={0:'project',1:'screen',2:'size'};
+
+function isStepValid(s){
+  if(REQUIRED[s]) return !!answers[REQUIRED[s]];
+  if(s===4) return !!(answers.name && answers.phone);
+  return true;
+}
+function updateNav(){ nextBtn.disabled = !isStepValid(step); }
+
+function syncUI(){
+  // reflect stored answers onto the cards + inputs (keeps Back/Forward and Reset honest)
+  document.querySelectorAll('.opts').forEach(group=>{
+    const g=group.dataset.group;
+    group.querySelectorAll('.opt').forEach(o=>{o.classList.toggle('sel', answers[g]===o.dataset.value);o.setAttribute('aria-pressed',answers[g]===o.dataset.value)});
+  });
+  document.getElementById('openings').value=answers.openings;
+  ['loc','notes','name','phone','email'].forEach(id=>document.getElementById(id).value=answers[id]||'');
+  document.querySelectorAll('.field').forEach(f=>f.classList.remove('invalid'));
+}
+
+function renderRecap(){
+  const box=document.getElementById('recap'); if(!box) return;
+  const sizeLabel={small:'Small',medium:'Medium',large:'Large',xl:'Extra-large'}[answers.size]||'not set';
+  const chips=[['Space',answers.project],['Screen',answers.screen==='Undecided'?'Recommend for me':answers.screen],
+               ['Size',`${answers.openings} × ${sizeLabel}`]];
+  if(answers.loc) chips.push(['Area',answers.loc]);
+  box.innerHTML='<div class="rl">Your project so far</div><div class="recap-chips">'+
+    chips.map(c=>`<span class="rc"><b>${c[0]}</b> ${c[1]||'not set'}</span>`).join('')+'</div>';
+}
+
+function render(){
+  steps.forEach(s=>s.classList.toggle('active', +s.dataset.step===step));
+  progress.forEach((p,i)=>p.classList.toggle('done', i<=step));
+  backBtn.style.visibility = step===0 ? 'hidden':'visible';
+  stepper.textContent = `Step ${step+1} of ${TOTAL}`;
+  nextBtn.textContent = step===TOTAL-1 ? 'Show my price' : 'Continue';
+  syncUI(); renderRecap(); updateNav();
+}
+
+function flagInvalid(){
+  const active=steps.find(s=>+s.dataset.step===step);
+  active.classList.remove('shake'); void active.offsetWidth; active.classList.add('shake');
+  if(step===4){
+    if(!answers.name) document.getElementById('name').closest('.field').classList.add('invalid');
+    if(!answers.phone) document.getElementById('phone').closest('.field').classList.add('invalid');
+  }
+}
+
+function go(n){
+  if(n>step && !isStepValid(step)){ flagInvalid(); return; }   // never skip a required step
+  if(n<0) n=0;
+  if(n>=TOTAL){ submit(); return; }
+  step=n; render();
+  document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'});
+}
+nextBtn.onclick=()=>go(step+1);
+backBtn.onclick=()=>go(step-1);
+render();
+
+/* ---------- ESTIMATE MATH (deterministic, transparent) ---------- */
+function compute(){
+  let type = answers.screen;
+  if(type==='Undecided'){
+    // recommend based on project
+    type = (answers.project==='Windows') ? 'Solar'
+         : (answers.project==='Patio'||answers.project==='Garage') ? 'Motorized' : 'Fixed';
+  }
+  const sqftEach = PRICING.sqftBySize[answers.size];
+  const totalSqft = sqftEach * answers.openings;
+  const rate = PRICING.perSqFt[type];
+  let base = Math.max(totalSqft*rate, PRICING.minPerOpening[type]*answers.openings);
+  let automation = (type==='Motorized') ? PRICING.automationPerScreen*answers.openings : 0;
+  let mid = base + automation;
+  const low = mid*(1-PRICING.rangeSpread), high = mid*(1+PRICING.rangeSpread);
+  return {type, totalSqft, rate, base, automation, low, high, mid};
+}
+
+/* ---------- SUBMIT ---------- */
+async function submit(){
+  document.getElementById('wizard').style.display='none';
+  document.getElementById('result').classList.add('show');
+  const calc=compute();
+  await new Promise(r=>setTimeout(r,700));
+  showEstimate(calc);
+}
+
+function animateRange(low,high){
+  const el=document.getElementById('eRange'); const dur=950, t0=performance.now();
+  (function frame(t){ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=`${money(low*e)} to ${money(high*e)}`;
+    if(p<1) requestAnimationFrame(frame); else el.textContent=`${money(low)} to ${money(high)}`;
+  })(t0);
+}
+function showEstimate(calc){
+  document.getElementById('thinking').style.display='none';
+  const body=document.getElementById('estimateBody'); body.style.display='block';
+  document.getElementById('recBox').style.display='none';
+  animateRange(calc.low, calc.high);
+
+  const friendlyType = {Motorized:'motorized screens',Fixed:'fixed screens',Solar:'solar screens'}[calc.type];
+  // Summary text (written summary if available, else templated)
+  document.getElementById('eSummary').textContent = `That’s ${answers.openings} opening${answers.openings>1?'s':''} of ${friendlyType}, about ${calc.totalSqft} square feet, hung and swept up after.`;
+
+  // Recommendation if they were undecided OR the summary returned one
+  const recBox=document.getElementById('recBox');
+  if(answers.screen==='Undecided'){
+    recBox.style.display='flex';
+    document.getElementById('recText').textContent = {Motorized:'Motorized screens. You keep the open view, and they come down when the bugs do.',Fixed:'Fixed screens. They cost the least and never need a button.',Solar:'Solar screens. Windows mostly need the glare gone, and these do that.'}[calc.type];
+  }
+
+  // Line items
+  const li=document.getElementById('lineItems'); li.innerHTML='';
+  const rows=[
+    [`${friendlyType.replace(/^./,c=>c.toUpperCase())} · ${answers.openings} opening${answers.openings>1?'s':''}`, `${money(calc.base*0.85)} to ${money(calc.base*1.15)}`],
+  ];
+  if(calc.automation>0) rows.push(['Motors and remotes', `${money(calc.automation*0.85)} to ${money(calc.automation*1.15)}`]);
+  rows.push(['Hanging and cleanup', 'Included']);
+  rows.push(['Coming out to measure', 'Free']);
+  rows.forEach(r=>{ const d=document.createElement('div'); d.className='li'; d.innerHTML=`<span>${r[0]}</span><span>${r[1]}</span>`; li.appendChild(d); });
+
+  // Build lead message + send links
+  const msg = leadMessage(calc);
+  const sent=document.getElementById('sent'); sent.hidden=true;
+  ['sendText','sendEmail'].forEach(i=>document.getElementById(i).onclick=e=>{e.preventDefault(); sent.textContent=''; const b=document.createElement('b'); b.textContent='On a real site, the owner would get this on their phone. This is a sample, so nothing was sent.'; sent.append(b,msg); sent.hidden=false; sent.scrollIntoView({block:'nearest',behavior:'smooth'});});
+}
+
+function leadMessage(calc){
+  return `Hi, I used the price tool on your site.\nWhat: ${answers.project}, ${answers.screen==='Undecided'?'not sure which screens (the tool picked '+calc.type.toLowerCase()+')':answers.screen.toLowerCase()+' screens'}\nHow big: ${answers.openings}, ${answers.size==='xl'?'extra large':answers.size}\nWhere: ${answers.loc||'not given'}\nRange shown: ${money(calc.low)} to ${money(calc.high)}${answers.notes?'\nNotes: '+answers.notes:''}\nFrom: ${answers.name}, ${answers.phone}${answers.email?', '+answers.email:''}`;
+}
+
+document.getElementById('restart').onclick=()=>resetWizard();
+
+function resetWizard(){
+  answers={...DEFAULTS};            // wipe every previous answer
+  step=0;
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('estimateBody').style.display='none';
+  document.getElementById('thinking').style.display='flex';
+  document.getElementById('wizard').style.display='block';
+  // clear out the previous result so nothing carries over visually
+  document.getElementById('eRange').textContent='$0';
+  document.getElementById('eSummary').textContent='';
+  document.getElementById('recBox').style.display='none';
+  document.getElementById('recText').textContent='';
+  document.getElementById('lineItems').innerHTML='';
+  render();                          // syncUI() clears all card selections + input fields
+  document.getElementById('quote').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.getElementById('yr').textContent='2027';
+</script>
+</body>
+</html>

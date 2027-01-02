@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Honest Acre | Sample lawn care site by RyGar Labs</title>
+<meta name="description" content="A sample lawn care website by RyGar Labs: seasonal homepage, 14 service pages, a before and after slider and a three-step quote form. The business is invented.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2A23">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="css/site.css"><meta name="robots" content="noindex, follow"><link rel="preload" as="image" href="img/hero.webp">
+
+</head>
+<body><div id="intro" class="fly" hidden data-clip="1"><div class="ip"></div><div class="is"></div><div class="ib"><img src="img/logo-light.svg" alt="" width="84" height="84"><p class="in">Honest Acre</p><p class="it">Lawn &amp; landscape</p></div><button class="ix" type="button">Skip intro</button><div class="ibar"></div></div>
+<script>
+(function(){
+var d=document.documentElement,el=document.getElementById('intro'),q=location.search,force=/[?&]intro=1/.test(q),seen=null;
+try{seen=sessionStorage.getItem('haIntro')}catch(e){}
+var c=navigator.connection,slow=c&&(c.saveData||/(^|-)2g/.test(c.effectiveType||''));
+if(/[?&]intro=0/.test(q)||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||(!force&&(seen||slow))){el.remove();return}
+try{sessionStorage.setItem('haIntro','1')}catch(e){}
+var tall=innerHeight>innerWidth*1.05,ip=el.querySelector('.ip'),LEN=5600,done,on,pic=new Image();
+el.hidden=false;d.classList.add('intro-on');
+function finish(){if(done)return;done=1;el.classList.add('out');d.classList.remove('intro-on');['wheel','touchmove','keydown'].forEach(function(n){removeEventListener(n,key)});setTimeout(function(){el.remove()},900)}
+function key(e){if(e.type!=='keydown'||e.key==='Escape')finish()}
+function go(){if(on||done)return;on=1;requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('go')})});setTimeout(finish,LEN)}
+pic.onload=function(){ip.style.backgroundImage='url('+pic.src+')';if(!el.dataset.clip)go()};pic.onerror=finish;pic.src=tall?'img/intro-tall.webp':'img/intro.webp';
+if(el.dataset.clip){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.tabIndex=-1;v.onplaying=function(){el.classList.add('clip');go()};v.onerror=go;v.src=tall?'media/intro-tall.mp4':'media/intro.mp4';ip.after(v);var p=v.play();p&&p.catch(go)}
+setTimeout(function(){if(!on)finish()},3500);
+el.addEventListener('click',finish);['wheel','touchmove','keydown'].forEach(function(n){addEventListener(n,key,{passive:true})});
+})();
+</script>
+<div class="rg-strip"><p>Sample by <a href="../../">RyGar Labs</a>. The business is invented.</p><a class="rg-cta" href="../../#demo">Get a free demo</a></div>
+<style>.rg-strip{position:relative;z-index:95;background:#05080c;color:#d5dae1;font:400 14px/1.35 system-ui,sans-serif;letter-spacing:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px clamp(16px,3.2vw,40px)}.rg-strip p{margin:0;font-size:14px;color:#d5dae1}.rg-strip a{display:inline-block;padding:5px 0;color:#fff;text-decoration:underline;text-underline-offset:3px}.rg-strip .rg-cta{color:#efb468;font-weight:600;white-space:nowrap;flex:none}@media(max-width:560px){.rg-strip,.rg-strip p{font-size:12.5px}}</style><a class="sr" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Honest Acre home"><img src="img/logo.svg" alt="" width="46" height="46"><span class="wm">Honest Acre<small>Lawn &amp; landscape</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Our work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#area">Service area</a>
+    </nav>
+    <div class="top-cta">
+      <a class="phone" href="index.html#quote"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>(270) 555-0142</a>
+      <a class="btn btn-o" href="index.html#quote">Free quote</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+<main id="main">
+
+<style>
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden;background:#1c2a22}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.08);animation:drift 22s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,30,24,.88) 0%,rgba(8,30,24,.62) 42%,rgba(8,30,24,.05) 75%),linear-gradient(0deg,rgba(8,30,24,.7),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;padding:110px 0 64px}
+.season-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);padding:9px 16px 9px 12px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;color:#fff}
+.season-pill svg{width:20px;height:20px;color:#9EE6C9}
+.season-pill b{color:#FFC38F;font-weight:600}
+.hero h1{font-size:clamp(56px,9vw,112px);line-height:.92;margin:22px 0 20px;max-width:9.5ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#FF9B57}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:44ch;color:#E3EEE9;margin-bottom:30px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.proof{background:var(--deep);color:#fff;position:relative;z-index:3}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.proof div{padding:24px 18px;display:flex;align-items:center;gap:14px;font-weight:500;font-size:16px;line-height:1.3;border-left:1px solid rgba(255,255,255,.1)}
+.proof div:first-child{border-left:0;padding-left:0}
+.proof svg{width:34px;height:34px;color:var(--leaf);flex:none}
+.mowline{height:14px}
+@media (max-width:860px){.proof .wrap{grid-template-columns:1fr 1fr}.proof div{border-left:0;padding:18px 0}}
+@media (max-width:560px){.hero{min-height:auto}.hero .wrap{padding:84px 0 44px}.hero::after{background:linear-gradient(0deg,rgba(8,30,24,.92) 10%,rgba(8,30,24,.45) 70%,rgba(8,30,24,.25))}.hero .acts .btn{flex:1 1 100%}}
+</style>
+<section class="hero" aria-label="Welcome">
+  <div class="bg"><img src="img/hero.webp" alt="Freshly striped lawn in front of a white and blue home on a clear day" fetchpriority="high"></div>
+  <div class="wrap">
+    <a class="season-pill" href="#season" id="pill"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4"/></svg><span id="pillText"><b>Winter service is on</b> · salting &amp; snow plowing</span></a>
+    <h1>Stripes the whole street <em>slows down for.</em></h1>
+    <p>Mowing, landscaping, cleanups and winter salting for homes and businesses all over the county.</p>
+    <div class="acts">
+      <a class="btn btn-o" href="#quote">Get my free quote</a>
+      <a class="btn btn-ghost" href="index.html#quote"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Call (270) 555-0142</a>
+    </div>
+  </div>
+</section>
+<div class="proof">
+  <div class="wrap">
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 8l18 14"/><path d="M10 20v20h28V20"/><path d="M20 40V28h8v12"/></svg>Homes, businesses &amp; HOAs</div>
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M17 27l5 5 10-11"/></svg>Free, no-pressure quotes</div>
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43s14-12 14-24a14 14 0 00-28 0c0 12 14 24 14 24z"/><circle cx="24" cy="19" r="5"/></svg>Local, and we answer</div>
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>Year-round, mowing to snow</div>
+  </div>
+</div>
+<div class="mowline stripes" aria-hidden="true"></div>
+
+<style>
+.season{background:var(--mist);padding:clamp(48px,7vw,80px) 0}
+.season .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.season figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:var(--deep);position:relative}
+.season figure img{width:100%;height:100%;object-fit:cover}
+.season figure .tag{position:absolute;left:14px;bottom:14px;background:rgba(10,42,35,.85);color:#fff;font-size:14px;padding:6px 12px;border-radius:999px}
+.season h2{margin-bottom:14px}
+.season ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.season li{display:flex;gap:12px;align-items:center;font-weight:500}
+.season li svg{width:26px;height:26px;color:var(--green);flex:none}
+.season .acts{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.season .wrap{grid-template-columns:1fr}}
+</style>
+<section class="season" id="season" aria-labelledby="seasonH">
+  <div class="wrap">
+    <figure class="reveal"><img id="seasonImg" src="img/snow.webp" alt="A plow clearing deep snow from a tree-lined path" loading="lazy"><span class="tag" id="seasonTag">First pass of the morning</span></figure>
+    <div class="reveal">
+      <p class="kicker" id="seasonKicker">This season</p>
+      <h2 id="seasonH">Snow on the way? You're already on the list.</h2>
+      <p class="lead" id="seasonP">Keep customers, staff and family on their feet. We salt and plow parking lots, driveways and walkways, and we start before you wake up.</p>
+      <ul id="seasonList">
+        <li><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4"/></svg>Truck-mounted salt &amp; ice melt</li>
+        <li><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30V18h12l6 8h6v4"/><path d="M4 22l6 2v12l-6 2z"/><path d="M10 30h30"/><circle cx="18" cy="35" r="4"/><circle cx="34" cy="35" r="4"/></svg>Snow plowing for lots and driveways</li>
+      </ul>
+      <div class="acts"><a class="btn btn-o" href="#quote" id="seasonCta">Set up winter service</a><a class="btn btn-line" href="index.html#quote">Call for storm service</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.services .intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:44px}
+.services .intro .lead{margin:0}
+.sgroup{margin-top:40px}
+.gname{font-size:30px;color:var(--green);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.gname::after{content:"";flex:1;height:1px;background:var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.svc{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,42,35,.12);border-color:transparent}
+.svc .m{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--deep)}
+.svc .m img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.svc:hover .m img{transform:scale(1.06)}
+.svc .art{height:100%;display:grid;place-items:center;color:rgba(255,255,255,.9)}
+.svc .art svg{width:76px;height:76px}
+.svc .ic{position:absolute;left:14px;bottom:-1px;width:46px;height:46px;border-radius:12px 12px 0 0;background:#fff;display:grid;place-items:center;color:var(--orange)}
+.svc .ic svg{width:28px;height:28px}
+.svc .t{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.svc h3{font-size:27px;margin-bottom:6px}
+.svc p{font-size:16px;color:var(--muted);margin-bottom:14px}
+.svc .more{margin-top:auto;font-weight:600;color:var(--btn);font-size:15px}
+.svc .more b{display:inline-block;transition:transform .25s}
+.svc:hover .more b{transform:translateX(4px)}
+</style>
+<section class="services" id="services" aria-labelledby="svcH">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="kicker">What we do</p><h2 id="svcH">Everything outside,<br>handled.</h2></div>
+      <p class="lead">One local crew for the whole property, from the weekly cut to the first snow. Tap any service for the details.</p>
+    </div>
+<div class="sgroup"><h3 class="gname">Lawn care</h3><div class="sgrid"><a class="svc reveal" href="services/mowing.html">
+  <div class="m"><img src="img/mower.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h22l4-10h6"/><path d="M12 30v-6h14v6"/><circle cx="12" cy="35" r="4"/><circle cx="30" cy="35" r="4"/><path d="M6 42h36"/></svg></span></div>
+  <div class="t"><h3>Mowing</h3><p>A clean cut every visit, with sharp edges and the stripes you see in our photos.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/lawn-maintenance.html">
+  <div class="m"><img src="img/manor.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38C10 20 22 10 40 9c0 18-10 30-28 29z"/><path d="M10 38L28 20"/></svg></span></div>
+  <div class="t"><h3>Lawn maintenance</h3><p>The routine care that keeps a lawn thick and green, from fertilizing to weed and pest control.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/aerating.html">
+  <div class="m"><img src="img/aerate.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22h36"/><path d="M10 22c0-5 2-9 2-9M18 22c0-6 3-10 3-10M30 22c0-5-2-9-2-9M38 22c0-6-3-10-3-10"/><rect x="11" y="28" width="5" height="10" rx="2.5"/><rect x="21.5" y="28" width="5" height="10" rx="2.5"/><rect x="32" y="28" width="5" height="10" rx="2.5"/></svg></span></div>
+  <div class="t"><h3>Aerating</h3><p>Opens up packed soil so water and nutrients reach the roots.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/overseeding.html">
+  <div class="m"><img src="img/seed.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V24"/><path d="M24 26c-9 0-13-6-13-14 8 0 13 5 13 14zM24 22c0-8 5-13 13-13 0 8-4 13-13 13z"/><path d="M12 42h24"/></svg></span></div>
+  <div class="t"><h3>Overseeding</h3><p>Fills in thin and bare patches for a thicker lawn.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/sod-installation.html">
+  <div class="m"><img src="img/sod.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="24" height="20" rx="2"/><path d="M30 18c6 0 12 4 12 10s-6 10-12 10"/><path d="M10 18v-4M15 18v-5M20 18v-4M25 18v-5"/></svg></span></div>
+  <div class="t"><h3>Sod installation</h3><p>A finished lawn almost overnight.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a></div></div>
+<div class="sgroup"><h3 class="gname">Landscaping</h3><div class="sgrid"><a class="svc reveal" href="services/landscape-design.html">
+  <div class="m"><img src="img/beds.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8"/><path d="M8 40l10-4"/></svg></span></div>
+  <div class="t"><h3>Landscape design & installation</h3><p>New beds, walkways and curb appeal, planned with you and built to last.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/trimming.html">
+  <div class="m"><img src="img/trim.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="35" r="5"/><circle cx="25" cy="38" r="5"/><path d="M16 31L38 9M22 34l16-20"/></svg></span></div>
+  <div class="t"><h3>Shrub trimming</h3><p>Neatly shaped shrubs and hedges that keep your property looking sharp.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/mulching.html">
+  <div class="m"><img src="img/brick.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 38c4-12 10-18 19-18s15 6 19 18z"/><path d="M14 30h3M22 27h3M30 31h3M19 34h3"/><path d="M24 20v-8m0 0c-4 0-7-3-7-6 4 0 7 2 7 6zm0 0c4 0 7-3 7-6-4 0-7 2-7 6z"/></svg></span></div>
+  <div class="t"><h3>Mulching</h3><p>Fresh mulch for clean, polished beds at homes and businesses.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/tree-work.html">
+  <div class="m"><div class="art stripes"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V26"/><path d="M24 6c-8 0-13 6-13 12 0 5 4 9 13 9s13-4 13-9c0-6-5-12-13-12z"/><path d="M18 42h12"/></svg></div><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V26"/><path d="M24 6c-8 0-13 6-13 12 0 5 4 9 13 9s13-4 13-9c0-6-5-12-13-12z"/><path d="M18 42h12"/></svg></span></div>
+  <div class="t"><h3>Tree work</h3><p>Pruning and safe removal that keep trees healthy and your property safe.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a></div></div>
+<div class="sgroup"><h3 class="gname">Property care</h3><div class="sgrid"><a class="svc reveal" href="services/leaf-removal.html">
+  <div class="m"><img src="img/aerial.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l4 8 8-3-3 8 8 4-8 4 3 8-8-3-4 8-4-8-8 3 3-8-8-4 8-4-3-8 8 3z"/><path d="M24 22v20"/></svg></span></div>
+  <div class="t"><h3>Leaf removal & fall cleanup</h3><p>Leaves gone, beds cleaned and the lawn ready for winter.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/gutter-cleaning.html">
+  <div class="m"><img src="img/gutter.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22L24 8l18 14"/><path d="M8 24h34v5H8z"/><path d="M38 29v9"/><path d="M38 42v.5"/></svg></span></div>
+  <div class="t"><h3>Gutter cleaning</h3><p>Clear gutters that protect your home from water damage.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/pressure-washing.html">
+  <div class="m"><img src="img/wash.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30h14l4-4h6v8h-6l-4-4"/><path d="M30 28l12-6M30 30h13M30 32l12 6"/><path d="M12 30v10"/></svg></span></div>
+  <div class="t"><h3>Pressure washing</h3><p>Driveways, walkways and patios cleaned back to like-new.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a></div></div>
+<div class="sgroup"><h3 class="gname">Winter</h3><div class="sgrid"><a class="svc reveal" href="services/salt-ice-melt.html">
+  <div class="m"><div class="art stripes"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4"/></svg></div><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4"/></svg></span></div>
+  <div class="t"><h3>Salt & ice melt</h3><p>Truck-mounted salting that keeps lots, drives and walkways safe.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a><a class="svc reveal" href="services/snow-plowing.html">
+  <div class="m"><img src="img/snow.webp" alt="" loading="lazy"><span class="ic"><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30V18h12l6 8h6v4"/><path d="M4 22l6 2v12l-6 2z"/><path d="M10 30h30"/><circle cx="18" cy="35" r="4"/><circle cx="34" cy="35" r="4"/></svg></span></div>
+  <div class="t"><h3>Snow plowing</h3><p>Plowing for lots and driveways when the snow comes down.</p><span class="more">Details <b aria-hidden="true">→</b></span></div>
+</a></div></div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--deep);color:#fff}
+.work .wrap>.row{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,80px);align-items:center}
+.work .lead{color:#BFD3CB}
+.ba{position:relative;aspect-ratio:3/4;max-height:640px;border-radius:var(--r);overflow:hidden;user-select:none;touch-action:pan-y;box-shadow:0 30px 60px rgba(0,0,0,.35);margin-inline:auto;width:100%;max-width:480px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.ba .handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);font-weight:700}
+.ba .lbl{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(10,42,35,.8)}
+.ba .lb{left:14px}.ba .la{right:14px;background:var(--btn)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.work h2{margin-bottom:16px}
+.hint{font-size:15px;color:#8FB3A6;margin-top:12px;text-align:center}
+.gal{margin-top:clamp(56px,8vw,90px)}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.gal-head h3{font-size:34px}
+.gal-nav{display:flex;gap:10px}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.gal-nav button:hover{background:rgba(255,255,255,.1)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#2C5A4D transparent}
+.strip figure{flex:0 0 auto;margin:0;scroll-snap-align:start;height:clamp(300px,42vw,440px);border-radius:var(--r);overflow:hidden;position:relative}
+.strip img{height:100%;width:auto;object-fit:cover}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,42,35,.82);padding:6px 12px;border-radius:999px;font-size:14px}
+@media (max-width:860px){.work .wrap>.row{grid-template-columns:1fr}}
+</style>
+<section class="work" id="work" aria-labelledby="workH">
+  <div class="wrap">
+    <div class="row">
+      <div class="reveal">
+        <div class="ba" id="ba">
+          <img src="img/before.webp" alt="Tall, patchy lawn before regular care" loading="lazy">
+          <img class="after" src="img/after.webp" alt="The same lawn, striped and green" loading="lazy">
+          <span class="lbl lb">Before</span><span class="lbl la">After</span>
+          <div class="handle"><span aria-hidden="true">⟷</span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+        </div>
+        <p class="hint">Drag the handle to compare</p>
+      </div>
+      <div class="reveal">
+        <p class="kicker">Our work</p>
+        <h2 id="workH">Same yard.<br>One season.</h2>
+        <p class="lead">Tall, patchy grass makes a whole house look tired. Regular cuts, feeding and a clean edge bring it back, and the stripes come free.</p>
+        <p class="lead">On your site, this slider holds two photos of your own job. Here, the before side is an edit of the same picture, so you can see how it works.</p>
+        <a class="btn btn-o" href="services/lawn-maintenance.html">See lawn maintenance</a>
+      </div>
+    </div>
+    <div class="gal">
+      <div class="gal-head"><h3>From the job site</h3><div class="gal-nav"><button type="button" id="gPrev" aria-label="Previous photo">←</button><button type="button" id="gNext" aria-label="Next photo">→</button></div></div>
+      <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"><figure><img src="img/hero.webp" alt="Striped lawn in front of a white and blue home" loading="lazy"><figcaption>Fresh stripes</figcaption></figure><figure><img src="img/beds.webp" alt="Shrubs and mulched beds along a brick home" loading="lazy"><figcaption>Beds cut and mulched</figcaption></figure><figure><img src="img/hedge.webp" alt="Shears trimming the top of a hedge" loading="lazy"><figcaption>Hand finished</figcaption></figure><figure><img src="img/manor.webp" alt="Wide green lawn with clipped shrubs" loading="lazy"><figcaption>Slopes, too</figcaption></figure><figure><img src="img/mower.webp" alt="A red mower on short grass" loading="lazy"><figcaption>Weekly cut</figcaption></figure><figure><img src="img/aerial.webp" alt="A mowed yard from above" loading="lazy"><figcaption>From above</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.paths .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.path{position:relative;border-radius:calc(var(--r) + 4px);overflow:hidden;min-height:480px;color:#fff;display:flex;align-items:flex-end;text-decoration:none}
+.path img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.path:hover img{transform:scale(1.04)}
+.path::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,30,24,.94) 18%,rgba(8,30,24,.2) 70%);z-index:1}
+.path .c{position:relative;z-index:2;padding:32px}
+.path h2{font-size:clamp(36px,4.4vw,52px);margin-bottom:10px}
+.path p{color:#D9E8E2;max-width:42ch}
+.path ul{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.path li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:999px;font-size:14px}
+.path .go{font-weight:600;color:#FFB27A}
+@media (max-width:860px){.paths .wrap{grid-template-columns:1fr}.path{min-height:420px}}
+</style>
+<section class="paths" aria-label="Who we serve">
+  <div class="wrap">
+    <a class="path reveal" href="?t=home#quote" data-type="Home">
+      <img src="img/brick.webp" alt="" loading="lazy">
+      <div class="c"><p class="kicker" style="color:#FFB27A">For homeowners</p><h2>Your weekends back.</h2><p>Regular mowing, seasonal cleanups and beds that look cared for, without you lifting a rake.</p><ul><li>Weekly mowing</li><li>Spring &amp; fall cleanups</li><li>Beds &amp; mulch</li><li>Shrub trimming</li></ul><span class="go">Get a home quote →</span></div>
+    </a>
+    <a class="path reveal" href="?t=business#quote" data-type="Business">
+      <img src="img/manor.webp" alt="" loading="lazy" style="object-position:50% 70%">
+      <div class="c"><p class="kicker" style="color:#FFB27A">For businesses &amp; HOAs</p><h2>Curb appeal, all year.</h2><p>Grounds that look sharp for customers in July, and lots that are salted before they open in January.</p><ul><li>Grounds maintenance</li><li>Commercial mulching</li><li>Salt &amp; ice melt</li><li>Snow plowing</li></ul><span class="go">Get a business quote →</span></div>
+    </a>
+  </div>
+</section>
+
+<style>
+.about{background:var(--mist)}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px);align-items:center}
+.about .photo{position:relative;max-width:420px;width:100%;margin-inline:auto}
+.about .photo img{border-radius:var(--r);width:100%;aspect-ratio:1;object-fit:cover}
+.about .photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:var(--r);z-index:-1}
+.about .photo .badge{position:absolute;right:-12px;bottom:24px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 14px 30px rgba(10,42,35,.15);display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.2}
+.about .photo .badge img{width:46px;height:auto;aspect-ratio:auto;border-radius:0}
+.about h2{margin-bottom:18px}
+.pull{margin:28px 0 0;padding:22px 26px;background:#fff;border-left:5px solid var(--orange);border-radius:0 var(--r) var(--r) 0}
+.pull p{font-family:var(--head);font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 8px;color:var(--deep)}
+.pull cite{font-style:normal;color:var(--muted);font-size:15px}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.about .photo .badge{right:8px}}
+</style>
+<section class="about" id="about" aria-labelledby="aboutH">
+  <div class="wrap">
+    <div class="photo reveal">
+      <div class="stripes" style="position:absolute;inset:18px -18px -18px 18px;border-radius:14px;z-index:0"></div>
+      <img src="img/crew.webp" alt="A crew member trimming a tall hedge" loading="lazy" style="position:relative;z-index:1">
+      <div class="badge" style="z-index:2">Same crew<br>every visit</div>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Meet the crew</p>
+      <h2 id="aboutH">A local crew that sweats the details.</h2>
+      <p class="lead">Honest Acre is a small crew built on showing up, saying what it costs and shutting the gate behind us. We treat your property like it's our own, and we'd rather keep you as a customer for years than win one job.</p>
+      <p class="lead">Need something extra, like a gravel path, pine straw or a hand with the yard work you can't get to anymore? Just ask.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.reviews .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.rv .q{font-family:var(--head);font-size:80px;line-height:.6;color:var(--orange);height:34px}
+.rv p{font-size:17px}
+.rv footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:600}
+.rv footer span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+@media (max-width:960px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="reviews" id="reviews" aria-labelledby="revH">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Reviews</p><h2 id="revH">In our customers' words.</h2></div>
+      <a class="btn btn-line" href="#quote">Leave us a review</a>
+    </div>
+    <div class="rgrid"><article class="rv reveal"><div class="q" aria-hidden="true">“</div><p>Your best Google review goes here, word for word. This spot fits a long one, so the customer can tell the whole story.</p><footer>Their first name<span>The job you did for them</span></footer></article><article class="rv reveal"><div class="q" aria-hidden="true">“</div><p>A shorter review works too. Two or three lines about showing up on time and leaving it clean.</p><footer>Their first name<span>Mowing customer</span></footer></article><article class="rv reveal"><div class="q" aria-hidden="true">“</div><p>RyGar Labs only uses real reviews, so these stay blank until you have yours. Three good ones are plenty.</p><footer>Their first name<span>Commercial customer</span></footer></article></div>
+  </div>
+</section>
+
+<style>
+.area{background:var(--deep);color:#fff;padding-bottom:0}
+.area .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,72px);align-items:center;padding-bottom:clamp(64px,9vw,110px)}
+.area .lead{color:#BFD3CB}
+.area .map{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#173f35;border:1px solid rgba(255,255,255,.12)}
+.area .map iframe{width:100%;height:100%;border:0;filter:saturate(.85) contrast(1.05)}
+.area .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.area .facts div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px}
+.area .facts b{display:block;font-family:var(--head);font-size:26px;color:#fff;font-weight:800}
+.area .facts span{color:#BFD3CB;font-size:15px}
+@media (max-width:860px){.area .wrap{grid-template-columns:1fr}}
+</style>
+<section class="area" id="area" aria-labelledby="areaH">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Service area</p>
+      <h2 id="areaH">In town, and the roads around it.</h2>
+      <p class="lead">If you're in town or out in the county, we've got you covered. Close to the line? Call or text and we'll let you know.</p>
+      <div class="facts">
+        <div><b>Mon–Fri</b><span>8am to 6pm</span></div>
+        <div><b>Storms</b><span>Call for snow &amp; ice service</span></div>
+      </div>
+      <a class="btn btn-o" href="#quote">Check my address</a>
+    </div>
+    <div class="map reveal"><img src="img/aerial.webp" alt="A house and mowed yard seen from above" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+  </div>
+  <div class="mowline stripes" aria-hidden="true"></div>
+</section>
+
+<style>
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px)}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;font-weight:600;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--orange);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin:0 0 18px;max-width:62ch}
+@media (max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="faq" aria-labelledby="faqH">
+  <div class="wrap">
+    <div><p class="kicker">Good to know</p><h2 id="faqH">Questions, answered.</h2></div>
+    <div>
+      <details open><summary>Are quotes really free?</summary><p>Yes. Tell us what you need with the form below or call (270) 555-0142, and we'll put together a quote for your property at no cost.</p></details>
+      <details><summary>Do you work with businesses?</summary><p>We do. We look after commercial grounds year-round, from mowing and mulched beds to salting and plowing parking lots in winter.</p></details>
+      <details><summary>Do you plow snow?</summary><p>Yes. We plow and salt parking lots and driveways. During a storm, call (270) 555-0142 for service.</p></details>
+      <details><summary>Can you take on extra projects?</summary><p>Usually, yes. Walkways, pine straw, gutter cleaning, pressure washing and more. If it's outside, just ask.</p></details>
+      <details><summary>Where do you work?</summary><p>In town and throughout the county.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.quote{background:linear-gradient(180deg,var(--mist),#fff)}
+.quote .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,72px);align-items:start}
+.qside .contact{margin-top:30px;display:grid;gap:12px}
+.qside .contact a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.qside .contact a:hover{border-color:var(--green)}
+.qside .contact svg{width:22px;height:22px;color:var(--green)}
+.qside .contact small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.qcard{background:#fff;border-radius:calc(var(--r) + 6px);box-shadow:0 24px 60px rgba(10,42,35,.12);padding:clamp(22px,4vw,40px);border:1px solid var(--line)}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--green)}
+.step{display:none;border:0;padding:0;margin:0}
+.step.on{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.step legend{font-family:var(--head);font-weight:800;font-size:clamp(30px,3.4vw,40px);line-height:1.05;margin-bottom:6px;padding:0}
+.step .sub{color:var(--muted);margin-bottom:20px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.chip input,.opt input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:500;font-size:15px;line-height:1.2;transition:border-color .2s,background .2s}
+.chip svg{width:24px;height:24px;color:var(--green);flex:none}
+.chip input:checked+span{border-color:var(--green);background:#E5F3EE}
+.chip input:focus-visible+span,.opt input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:92px;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.2}
+.opt svg{width:30px;height:30px;color:var(--green)}
+.opt input:checked+span{border-color:var(--green);background:#E5F3EE}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:600;font-size:15px}
+.field input,.field select,.field textarea{font:16px/1.4 var(--body);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(12,113,95,.18)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.qnav .btn{min-width:130px}
+.err{color:#B3261E;font-weight:500;font-size:15px;min-height:22px;margin-top:10px}
+.tiny{font-size:14px;color:var(--muted);margin-top:14px}
+@media (max-width:960px){.quote .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.opt span{flex-direction:row;min-height:56px;justify-content:flex-start}.two{grid-template-columns:1fr}.chips{grid-template-columns:1fr 1fr}.chip span{font-size:14px;padding:10px}}
+</style>
+<section class="quote" id="quote" aria-labelledby="qH">
+  <div class="wrap">
+    <div class="qside">
+      <p class="kicker">Free quote</p>
+      <h2 id="qH">Tell us about your yard.</h2>
+      <p class="lead">Three quick steps, about a minute. We will get back to you with a quote for your property.</p>
+      <div class="contact">
+        <a href="index.html#quote"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span>(270) 555-0142<small>Call Mon–Fri, 8am–6pm</small></span></a>
+        <a href="index.html#quote"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg><span>Text us<small>Send a photo of the job</small></span></a>
+      </div>
+    </div>
+    <div class="qcard">
+      <form name="quote" id="qform"   enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="form-name" value="quote">
+        <input type="hidden" name="services" id="svcField">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+        <fieldset class="step on" data-step="1">
+          <legend>What can we help with?</legend>
+          <p class="sub">Pick as many as you like.</p>
+          <div class="chips"><label class="chip"><input type="checkbox" name="services" value="Mowing" data-slug="mowing"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h22l4-10h6"/><path d="M12 30v-6h14v6"/><circle cx="12" cy="35" r="4"/><circle cx="30" cy="35" r="4"/><path d="M6 42h36"/></svg>Mowing</span></label><label class="chip"><input type="checkbox" name="services" value="Lawn maintenance" data-slug="lawn-maintenance"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38C10 20 22 10 40 9c0 18-10 30-28 29z"/><path d="M10 38L28 20"/></svg>Lawn maintenance</span></label><label class="chip"><input type="checkbox" name="services" value="Aerating" data-slug="aerating"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22h36"/><path d="M10 22c0-5 2-9 2-9M18 22c0-6 3-10 3-10M30 22c0-5-2-9-2-9M38 22c0-6-3-10-3-10"/><rect x="11" y="28" width="5" height="10" rx="2.5"/><rect x="21.5" y="28" width="5" height="10" rx="2.5"/><rect x="32" y="28" width="5" height="10" rx="2.5"/></svg>Aerating</span></label><label class="chip"><input type="checkbox" name="services" value="Overseeding" data-slug="overseeding"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V24"/><path d="M24 26c-9 0-13-6-13-14 8 0 13 5 13 14zM24 22c0-8 5-13 13-13 0 8-4 13-13 13z"/><path d="M12 42h24"/></svg>Overseeding</span></label><label class="chip"><input type="checkbox" name="services" value="Sod installation" data-slug="sod-installation"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="24" height="20" rx="2"/><path d="M30 18c6 0 12 4 12 10s-6 10-12 10"/><path d="M10 18v-4M15 18v-5M20 18v-4M25 18v-5"/></svg>Sod installation</span></label><label class="chip"><input type="checkbox" name="services" value="Landscape design & installation" data-slug="landscape-design"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40l4-12L32 8l8 8-20 20z"/><path d="M28 12l8 8"/><path d="M8 40l10-4"/></svg>Landscape design & installation</span></label><label class="chip"><input type="checkbox" name="services" value="Shrub trimming" data-slug="trimming"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="35" r="5"/><circle cx="25" cy="38" r="5"/><path d="M16 31L38 9M22 34l16-20"/></svg>Shrub trimming</span></label><label class="chip"><input type="checkbox" name="services" value="Mulching" data-slug="mulching"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 38c4-12 10-18 19-18s15 6 19 18z"/><path d="M14 30h3M22 27h3M30 31h3M19 34h3"/><path d="M24 20v-8m0 0c-4 0-7-3-7-6 4 0 7 2 7 6zm0 0c4 0 7-3 7-6-4 0-7 2-7 6z"/></svg>Mulching</span></label><label class="chip"><input type="checkbox" name="services" value="Tree work" data-slug="tree-work"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V26"/><path d="M24 6c-8 0-13 6-13 12 0 5 4 9 13 9s13-4 13-9c0-6-5-12-13-12z"/><path d="M18 42h12"/></svg>Tree work</span></label><label class="chip"><input type="checkbox" name="services" value="Leaf removal & fall cleanup" data-slug="leaf-removal"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l4 8 8-3-3 8 8 4-8 4 3 8-8-3-4 8-4-8-8 3 3-8-8-4 8-4-3-8 8 3z"/><path d="M24 22v20"/></svg>Leaf removal & fall cleanup</span></label><label class="chip"><input type="checkbox" name="services" value="Gutter cleaning" data-slug="gutter-cleaning"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22L24 8l18 14"/><path d="M8 24h34v5H8z"/><path d="M38 29v9"/><path d="M38 42v.5"/></svg>Gutter cleaning</span></label><label class="chip"><input type="checkbox" name="services" value="Pressure washing" data-slug="pressure-washing"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30h14l4-4h6v8h-6l-4-4"/><path d="M30 28l12-6M30 30h13M30 32l12 6"/><path d="M12 30v10"/></svg>Pressure washing</span></label><label class="chip"><input type="checkbox" name="services" value="Salt & ice melt" data-slug="salt-ice-melt"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4"/></svg>Salt & ice melt</span></label><label class="chip"><input type="checkbox" name="services" value="Snow plowing" data-slug="snow-plowing"><span><svg class="" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 30V18h12l6 8h6v4"/><path d="M4 22l6 2v12l-6 2z"/><path d="M10 30h30"/><circle cx="18" cy="35" r="4"/><circle cx="34" cy="35" r="4"/></svg>Snow plowing</span></label></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend>About the property</legend>
+          <p class="sub">So we know what we're quoting.</p>
+          <div class="opts" role="radiogroup" aria-label="Property type">
+            <label class="opt"><input type="radio" name="property-type" value="Home"><span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 8l18 14"/><path d="M10 20v20h28V20"/><path d="M20 40V28h8v12"/></svg>Home</span></label>
+            <label class="opt"><input type="radio" name="property-type" value="Business"><span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18l4-10h28l4 10z"/><path d="M8 18v22h32V18"/><path d="M14 40V28h8v12M28 26h6v6h-6z"/></svg>Business</span></label>
+            <label class="opt"><input type="radio" name="property-type" value="HOA / property manager"><span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24l10-8 10 8M24 24l10-8 10 8"/><path d="M7 22v16h14V22M27 22v16h14V22"/></svg>HOA / manager</span></label>
+          </div>
+          <div class="field"><label for="addr">Property address or area</label><input id="addr" name="property-address" autocomplete="street-address" placeholder="Street or neighborhood"></div>
+          <div class="field"><label for="freq">How often?</label>
+            <select id="freq" name="frequency"><option>Not sure yet</option><option>One-time job</option><option>Weekly</option><option>Every other week</option><option>Seasonal / as needed</option><option>Winter storm service</option></select></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend>How do we reach you?</legend>
+          <p class="sub">We'll only use this to send your quote.</p>
+          <div class="two">
+            <div class="field"><label for="nm">Name *</label><input id="nm" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="ph">Phone *</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email"></div>
+            <div class="field"><label for="pref">Best way to reach you</label><select id="pref" name="contact-preference"><option>Call</option><option>Text</option><option>Email</option></select></div>
+          </div>
+          <div class="field"><label for="notes">Anything else?</label><textarea id="notes" name="notes" rows="3" placeholder="Gate code, problem spots, timing…"></textarea></div>
+          <div class="field"><label for="pic">Add a photo (optional)</label><input id="pic" name="photo" type="file" accept="image/*"></div>
+        </fieldset>
+
+        <p class="err" id="qerr" role="alert"></p>
+        <div class="qnav">
+          <button type="button" class="btn btn-line" id="qBack" hidden>Back</button>
+          <button type="button" class="btn btn-o" id="qNext" style="margin-left:auto">Next</button>
+          <button type="submit" class="btn btn-o" id="qSend" hidden style="margin-left:auto">Send my quote request</button>
+        </div>
+        <p class="tiny">No spam, no pressure. Your info goes straight to the owner.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="brand fb"><img src="img/logo-light.svg" alt="" width="46" height="46"><span class="wm">Honest Acre<small>Lawn &amp; landscape</small></span></span>
+        <p>Lawn care, landscaping and winter salting for homes and businesses across the county.</p>
+      </div>
+      <div><h4>Services</h4><ul><li><a href="services/mowing.html">Mowing</a></li><li><a href="services/lawn-maintenance.html">Lawn maintenance</a></li><li><a href="services/aerating.html">Aerating</a></li><li><a href="services/overseeding.html">Overseeding</a></li><li><a href="services/sod-installation.html">Sod installation</a></li><li><a href="services/landscape-design.html">Landscape design & installation</a></li><li><a href="services/trimming.html">Shrub trimming</a></li></ul></div>
+      <div><h4>&nbsp;</h4><ul><li><a href="services/mulching.html">Mulching</a></li><li><a href="services/tree-work.html">Tree work</a></li><li><a href="services/leaf-removal.html">Leaf removal & fall cleanup</a></li><li><a href="services/gutter-cleaning.html">Gutter cleaning</a></li><li><a href="services/pressure-washing.html">Pressure washing</a></li><li><a href="services/salt-ice-melt.html">Salt & ice melt</a></li><li><a href="services/snow-plowing.html">Snow plowing</a></li></ul></div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="index.html#quote">(270) 555-0142</a></li>
+          <li><a href="mailto:hello@example.com">hello@<wbr>example.com</a></li>
+          <li>Mon–Fri, 8am–6pm</li>
+          <li>Snow &amp; ice: call for storm service</li>
+          
+        </ul>
+      </div>
+    </div>
+    <div class="fine"><span>© <span class="yr">2027</span> Honest Acre</span><span>Website by <a href="../../" rel="noopener">RyGar Labs</a></span></div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="Quick contact">
+  <a href="index.html#quote"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Call</a>
+  <a href="index.html#quote"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg>Text</a>
+  <a class="q" href="index.html#quote">Free quote</a>
+</nav>
+<script src="js/site.js" defer></script>
+</body>
+</html>

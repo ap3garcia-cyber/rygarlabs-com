@@ -15,7 +15,7 @@
      ============================================================ -->
 
 <title>RyGar Labs | Web Design in Bowling Green, KY</title>
-<meta name="description" content="Websites for Bowling Green businesses that work the night shift: answer questions, book the job and take the deposit while you sleep. Free demo before you pay a dime. Hosting & care $45/mo."/>
+<meta name="description" content="Websites for Bowling Green businesses that work the night shift: show your prices, answer questions and bring in quote requests while you sleep. Free demo before you pay a dime. Hosting & care $45/mo."/>
 <meta name="keywords" content="web design Bowling Green KY, website designer Bowling Green, small business website Kentucky, online booking website, Google Business profile management, local SEO Bowling Green"/>
 <link rel="canonical" href="https://rygarlabs.com/"/>
 <meta name="theme-color" content="#05080c"/>
@@ -27,7 +27,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://rygarlabs.com"/>
 <meta property="og:title" content="RyGar Labs | Websites that work the night shift"/>
-<meta property="og:description" content="Web design for Bowling Green businesses. Your site answers questions, books the job and takes the deposit while you sleep. Free demo, no strings."/>
+<meta property="og:description" content="Web design for Bowling Green businesses. Your site answers questions and brings in quote requests while you sleep. Free demo, no strings."/>
 <meta property="og:image" content="https://rygarlabs.com/og-image.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
@@ -85,7 +85,6 @@
       "@id": "https://rygarlabs.com/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "Is the demo really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. I build a working demo using your real photos, logo and services. If you like it, we fine-tune it together and go live. If you don't, you owe nothing." } },
-        { "@type": "Question", "name": "What does the $45/mo Hosting & care cover?", "acceptedAnswer": { "@type": "Answer", "text": "Hosting, backups, security updates and small edits like new hours, photos, prices or a holiday special. No $100 bill every time something changes." } },
         { "@type": "Question", "name": "Who owns the website when it's done?", "acceptedAnswer": { "@type": "Answer", "text": "You do. Your domain and your site stay in your name. The content, the accounts and your customer list are yours. If we ever part ways, everything goes with you." } },
         { "@type": "Question", "name": "Do I have to sign a contract?", "acceptedAnswer": { "@type": "Answer", "text": "No. Monthly plans are month-to-month and can be stopped with a week's notice. One-time builds use a simple one-page agreement so we both know exactly what's being made." } },
         { "@type": "Question", "name": "I already have a website. Can you still help?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. I'll give you an honest read on whether it's worth updating or rebuilding, and I can build a free demo so you can compare side by side." } },
@@ -179,6 +178,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,8,12,.82);backdrop-filter
 .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
 .hero .label{display:block;margin-bottom:26px}
 .hero h1{margin-bottom:26px}
+.ls-note{text-align:center;font-size:14px;color:var(--text-3);margin-top:16px}.ls-note a{color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
 .hero .sub{font-size:clamp(19px,1.8vw,23px);color:var(--text-2);line-height:1.45;max-width:30ch;margin-bottom:38px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .hero-note{margin-top:22px;font-size:15px;color:var(--text-3)}
@@ -297,7 +297,14 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,8,12,.82);backdrop-filter
 .bmore{display:inline-block;margin-top:18px;padding:6px 0;font-weight:700;color:var(--amber)}
 .bmore:hover{color:var(--amber-hi)}
 .bcard p{color:var(--text-2);font-size:16px}
-@media (max-width:900px){.builds-grid{grid-template-columns:1fr}}
+.shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.shot-img img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.shot-body{padding:24px 26px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.shot .bmore{margin-top:auto;padding-top:18px}
+.bmore2{display:inline-block;padding:6px 0;color:var(--text-2);font-size:15.5px;text-decoration:underline;text-decoration-color:var(--text-3);text-underline-offset:4px}
+.bmore2:hover{color:var(--text)}
+.builds-grid.four{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.builds-grid,.builds-grid.four{grid-template-columns:1fr}}
 
 /* ---------- the math (amber) ---------- */
 .amber-sec{background:var(--amber);color:var(--ink)}
@@ -335,6 +342,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,8,12,.82);backdrop-filter
 .pcard li{position:relative;padding:6px 0 6px 26px;font-size:15.5px;color:var(--text-2)}
 .pcard li::before{content:"✓";position:absolute;left:0;color:var(--amber);font-weight:700}
 .pcard .btn{justify-content:center}
+.own{color:var(--text-2);font-size:17px;max-width:70ch}.own b{color:var(--text)}.own a{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
 .extra{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
 .xbox{background:var(--bg-2);border:1px solid var(--line);border-radius:22px;padding:28px}
 .xbox h3{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
@@ -406,7 +414,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,8,12,.82);backdrop-filter
 .rule h3{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:8px 0 6px}
 .rule p{color:var(--text-2);font-size:15.5px}
 .rules-head{margin-top:64px}
-.also{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:15.5px;color:var(--text-3);padding-top:24px;border-top:1px solid var(--line)}
+.also{margin-top:36px;line-height:1.7;font-size:15.5px;color:var(--text-3);padding-top:24px;border-top:1px solid var(--line)}
 .also a{color:var(--text-2);border-bottom:1px solid var(--line)}
 .also a:hover{color:var(--amber);border-color:var(--amber)}
 @media (max-width:920px){.b-top{grid-template-columns:1fr}.big-orbit{width:220px;margin:0}.b-top{gap:36px}.shifts,.rules{grid-template-columns:1fr}}
@@ -467,7 +475,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
-@media (max-width:620px){section{padding:84px 0}.wrap,.nav-in{padding-left:20px;padding-right:20px}}
+@media (max-width:620px){section{padding:64px 0}.sec-head{margin-bottom:36px}.sec-head .label{margin-bottom:14px}.sec-head .lede{margin-top:16px}.hero{padding-bottom:72px}.b-top{margin-bottom:0}.rules-head{margin-top:48px}.rules,.builds-grid{gap:14px}.big-orbit{display:none}.money-grid{gap:12px}.pain,.rule{display:grid;grid-template-columns:36px 1fr;column-gap:10px;padding:20px}.pain>*,.rule>*{grid-column:2;margin:0}.pain .n,.rule .n{grid-column:1;grid-row:1/3;font-size:18px;line-height:1.5}.pain h3,.rule h3{margin:0 0 4px}.shot-img img{aspect-ratio:16/9;object-position:top}.shot-body{padding:20px 22px}.slept-grid .sec-head{margin-bottom:12px}.cost{margin-top:18px}.care,.have,.pcard{padding:24px 22px}.cta h2{margin-bottom:22px}.cta-sub{margin-bottom:30px}.wrap,.nav-in{padding-left:20px;padding-right:20px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -497,7 +505,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     <div>
       <span class="label">Web design · Bowling Green, KY</span>
       <h1 class="h-xl">Your website should work the <span class="amb">night shift.</span></h1>
-      <p class="sub">While you sleep, it answers questions, books the appointment and takes the deposit. You wake up to a booked job instead of a missed call.</p>
+      <p class="sub">While you sleep, it shows your prices, answers the usual questions and takes the quote request. You wake up to a lead instead of a missed call.</p>
       <div class="hero-ctas">
         <a class="btn btn-amber" href="#demo">Get my free demo <span class="arrow">→</span></a>
         <a class="btn btn-ghost" href="#slept">See how it works</a>
@@ -505,6 +513,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <p class="hero-note"><b>You see it before you pay a dime.</b> No pressure, no strings.</p>
     </div>
 
+    <div>
     <div class="phone" id="phone" role="img" aria-label="A phone lock screen at 6:15 AM showing three notifications from your website: a new booking request, a paid deposit, and two more customer questions answered overnight.">
       <div class="screen" aria-hidden="true">
         <div class="island"></div>
@@ -514,6 +523,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
         <div class="notif"><span class="ni"><img src="/assets/orbit-logo.svg" alt=""/></span><div class="nb"><div class="nt">Your website <span>11:53 PM</span></div><strong>Deposit paid</strong><p>Booking confirmed. Nothing for you to do.</p></div></div>
         <div class="notif"><span class="ni"><img src="/assets/orbit-logo.svg" alt=""/></span><div class="nb"><div class="nt">Your website <span>6:02 AM</span></div><strong>2 more questions answered</strong><p>Visitors found your hours and prices.</p></div></div>
       </div>
+    </div>
+    <p class="ls-note">Example shown with online booking, part of the <a href="#pricing">Night Shift Site</a>.</p>
     </div>
   </div>
 </header>
@@ -541,8 +552,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   <div class="wrap slept-grid">
     <div class="sec-head">
       <span class="label">While you slept</span>
-      <h2 class="h-lg rv">Here's how one job booked itself.</h2>
-      <p class="lede rv">Mine are built to answer questions at midnight, book the appointment and take the deposit, so nobody has to wait until you're open.</p>
+      <h2 class="h-lg rv">How a job books itself.</h2>
+      <p class="lede rv">This is an example of a Night Shift Site, my plan with online booking and deposits. On the other two, the customer sends a quote request instead, and you get back to them in the morning.</p>
     </div>
     <ol class="tl">
       <li class="rv"><time>11:48 PM</time><div><h3>They found you on Google.</h3>
@@ -556,7 +567,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   </div>
 </section>
 
-<!-- ===== PARTNER / ADDING VALUE (cream) ===== -->
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Sample builds</span>
+      <h2 class="h-lg rv" style="text-wrap:balance">Built for your trade. <span class="amb">Not from a template.</span></h2>
+      <p class="lede rv">All four started as demos for real businesses. The names, photos, prices and details are changed to keep the owners private. Everything works, so open one and tap around.</p>
+    </div>
+    <div class="builds-grid four">
+      <div class="bcard shot rv"><a class="shot-img" href="/samples/glasswood-hall/" tabindex="-1" aria-hidden="true"><img src="/samples/glasswood-hall/preview.webp" width="960" height="640" loading="lazy" alt=""/></a><div class="shot-body"><span class="label">Event venues</span><h3>Glasswood Hall</h3><p>Pick a date and the price adds itself up. Guests can check a booking, or ask the chat a question at midnight.</p><a class="bmore" href="/samples/glasswood-hall/">Open the Glasswood Hall sample <span class="arrow">→</span></a></div></div>
+      <div class="bcard shot rv"><a class="shot-img" href="/samples/slow-porch/" tabindex="-1" aria-hidden="true"><img src="/samples/slow-porch/preview.webp" width="960" height="640" loading="lazy" alt=""/></a><div class="shot-body"><span class="label">Contractors</span><h3>Slow Porch</h3><p>Five questions and the customer sees a price range, before anyone drives out to measure.</p><a class="bmore" href="/samples/slow-porch/">Open the Slow Porch sample <span class="arrow">→</span></a><a class="bmore2" href="/websites-for-home-services/">What I build for contractors</a></div></div>
+      <div class="bcard shot rv"><a class="shot-img" href="/samples/honest-acre/" tabindex="-1" aria-hidden="true"><img src="/samples/honest-acre/preview.webp" width="960" height="640" loading="lazy" alt=""/></a><div class="shot-body"><span class="label">Home &amp; local services</span><h3>Honest Acre</h3><p>Fourteen services, each with its own page, and a quote form that takes about a minute.</p><a class="bmore" href="/samples/honest-acre/">Open the Honest Acre sample <span class="arrow">→</span></a><a class="bmore2" href="/websites-for-home-services/">What I build for home services</a></div></div>
+      <div class="bcard shot rv"><a class="shot-img" href="/samples/hot-iron/" tabindex="-1" aria-hidden="true"><img src="/samples/hot-iron/preview.webp" width="960" height="640" loading="lazy" alt=""/></a><div class="shot-body"><span class="label">Food trucks &amp; restaurants</span><h3>Hot Iron</h3><p>A menu you can read from the line, hours that know if you’re open, and a catering form that writes the text for you.</p><a class="bmore" href="/samples/hot-iron/">Open the Hot Iron sample <span class="arrow">→</span></a><a class="bmore2" href="/websites-for-food-trucks/">What I build for food trucks</a></div></div>
+    </div>
+    <p class="lede rv" style="margin-top:28px">Run a shop? <a class="bmore2" style="font-size:inherit" href="/websites-for-auto-shops/">See what I build for auto shops</a></p>
+  </div>
+</section>
+
 <section class="cream" id="partner">
   <div class="wrap">
     <div class="sec-head">
@@ -567,29 +594,18 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     <div class="where">
       <div class="wcard rv">
         <span class="tag b">JUST GETTING STARTED</span>
-        <div class="mini" aria-hidden="true"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-site"><small>BOWLING GREEN, KY</small><b>Your Business</b><p>Open today until 6 PM</p><span>Book now</span></div></div>
         <h3>Build momentum.</h3>
         <p>People check you out online before they ever call. I'll help you show up looking like you've been doing this for years.</p>
-        <ul class="vlist"><li>Look established from day one</li><li>Get found when locals search for what you do</li><li>Turn first visitors into first customers</li><li>A site that grows right along with you</li></ul>
+        
       </div>
       <div class="wcard rv">
         <span class="tag a">READY FOR THE NEXT LEVEL</span>
-        <div class="mini" aria-hidden="true"><div class="mini-head">Bookings this week</div><div class="mini-row">Sat 10 · 2:00 PM<span>Deposit paid</span></div><div class="mini-row">Sun 11 · 12:00 PM<span>Deposit paid</span></div><div class="mini-row">Tue 13 · 5:30 PM<span>Deposit paid</span></div></div>
         <h3>Take it further.</h3>
         <p>You've already got the customers. Let's make your website carry more of the load so you can focus on the work.</p>
-        <ul class="vlist"><li>Bookings and deposits without phone tag</li><li>Get your evenings back</li><li>Stand out next to the bigger names in town</li><li>Fresh ideas as your business changes</li></ul>
+        
       </div>
     </div>
-    <div class="corner">
-      <h3 class="rv">How I stay in your corner</h3>
-      <div class="corner-grid">
-        <div class="rv"><b>I learn your business first.</b><p>Your goals shape the site, not a template.</p></div>
-        <div class="rv"><b>You message me, you get me.</b><p>One local person who knows your business.</p></div>
-        <div class="rv"><b>Your site keeps up with you.</b><p>New hours, photos or specials? Small edits are included.</p></div>
-        <div class="rv"><b>I bring ideas, not just invoices.</b><p>When I see a way to win you more customers, I'll tell you.</p></div>
-      </div>
     </div>
-  </div>
 </section>
 
 <!-- ===== HOW IT WORKS ===== -->
@@ -607,21 +623,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   </div>
 </section>
 
-<!-- ===== SAMPLE BUILDS ===== -->
-<section id="work" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="label">Sample builds</span>
-      <h2 class="h-lg rv">Built for your trade. <span class="amb">Not from a template.</span></h2>
-    </div>
-    <div class="builds-grid">
-      <div class="bcard rv"><span class="label">Sample 01</span><h3>Home &amp; Local Services</h3><p>A premium look with custom hero artwork, built to look sharp on every screen.</p><a class="bmore" href="/websites-for-home-services/">Home service websites <span class="arrow">→</span></a></div>
-      <div class="bcard rv"><span class="label">Sample 02</span><h3>Auto Shops</h3><p>Bold artwork that moves as you scroll, glowing effects and a crisp, cleaned-up logo.</p><a class="bmore" href="/websites-for-auto-shops/">Auto shop websites <span class="arrow">→</span></a></div>
-      <div class="bcard rv"><span class="label">Sample 03</span><h3>Food Trucks &amp; Restaurants</h3><p>Hand-painted style with a book-by-text form, so customers can reach you in one tap.</p><a class="bmore" href="/websites-for-food-trucks/">Food truck websites <span class="arrow">→</span></a></div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== THE MATH (amber) ===== -->
 <section class="amber-sec" id="math">
   <div class="wrap math-grid">
@@ -634,12 +635,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
           <div class="r-row"><span class="m">JAN</span><span>New year hours</span><b>$100</b></div>
           <div class="r-row"><span class="m">FEB</span><span>Valentine's special</span><b>$100</b></div>
           <div class="r-row"><span class="m">MAR</span><span>Swap in new photos</span><b>$100</b></div>
-          <div class="r-row"><span class="m">MAY</span><span>Update your prices</span><b>$100</b></div>
           <div class="r-row"><span class="m">JUL</span><span>Add a new service</span><b>$100</b></div>
-          <div class="r-row"><span class="m">SEP</span><span>Fix the phone number</span><b>$100</b></div>
           <div class="r-row"><span class="m">NOV</span><span>Holiday hours</span><b>$100</b></div>
-          <div class="r-row"><span class="m">DEC</span><span>Holiday hours, again</span><b>$100</b></div>
-          <div class="r-row"><span class="m">+4</span><span>More little edits</span><b>$400</b></div>
+          <div class="r-row"><span class="m">+7</span><span>More little edits</span><b>$700</b></div>
           <div class="r-total"><span>TOTAL</span><b>$1,200</b></div>
         </div>
       </div>
@@ -651,7 +649,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
         <span class="big" aria-hidden="true">1</span>
         <div>
           <h3><span class="sr-only">One </span>booked job a month</h3>
-          <p>pays for your <b>$45/mo</b> Hosting &amp; care plan.</p>
+          <p>can cover your <b>$45/mo</b> Hosting &amp; care plan.</p>
           <span class="yours">Every job after that is yours.</span>
         </div>
       </div>
@@ -686,7 +684,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
           <span class="f-mini">Founding rate</span>
           <p class="cost-main"><b>$500</b> to build</p>
           <p class="cost-mo">+ <b>$45/mo</b> hosting &amp; care</p>
-          <p class="cost-note">$250 to start, $250 at launch · live in about a week</p>
+          <p class="cost-note">$250 to start, $250 at launch · live about a week after I have your photos and details</p>
         </div>
         <a class="btn btn-ghost" href="#demo">See my free demo</a>
       </div>
@@ -699,7 +697,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
           <span class="f-mini">Founding rate</span>
           <p class="cost-main"><b>$1,000</b> to build</p>
           <p class="cost-mo">+ <b>$45/mo</b> hosting &amp; care</p>
-          <p class="cost-note">$500 to start, $500 at launch · live in 2–3 weeks</p>
+          <p class="cost-note">$500 to start, $500 at launch · live 2 to 3 weeks after I have your photos and details</p>
         </div>
         <a class="btn btn-amber" href="#demo">See my free demo</a>
       </div>
@@ -722,14 +720,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <div class="care-head">
         <span class="label amber">Included with every site</span>
         <h3>Hosting &amp; care <span class="amb">$45/mo</span></h3>
-        <p>About $1.50 a day to keep your site fast, safe and up to date, so you never have to think about it. One booked job a month covers it. Every job after that is yours.</p>
+        <p>About $1.50 a day to keep your site fast, safe and up to date, so you never have to think about it.</p>
       </div>
       <ul class="care-list">
         <li><b>Fast, secure hosting</b><span>Your site stays up and loads quickly on every phone.</span></li>
-        <li><b>Automatic backups</b><span>If anything ever goes wrong, your site comes right back.</span></li>
-        <li><b>Security updates</b><span>Monitoring and patches handled for you.</span></li>
+        <li><b>Backups and security updates</b><span>Handled for you. If anything goes wrong, your site comes right back.</span></li>
         <li><b>Small edits included</b><span>New hours, photos, prices or a holiday special. No $100 bill.</span></li>
-        <li><b>A real person</b><span>Email or message me directly, usually answered the same day.</span></li>
+        <li><b>A real person</b><span>Email or message me directly, usually answered within a day.</span></li>
         <li><b>No contract</b><span>Month-to-month. Pause or stop with a week's notice.</span></li>
       </ul>
     </div>
@@ -743,18 +740,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <ul><li>A checkup every month</li><li>Small edits, updates and backups</li><li>Forms and phone links tested</li><li>One flat monthly price</li></ul>
     </div>
 
-    <div class="extra">
-      <div class="xbox rv">
-        <span class="label" style="display:block;margin-bottom:12px">When you're ready</span>
-        <h3>More ways I can help</h3>
-        <p>Google Business profile management, extra pages, a logo refresh and more. Words are always included. <a href="#demo">Ask me</a> and I'll give you a straight answer.</p>
-      </div>
-      <div class="xbox rv">
-        <span class="label" style="display:block;margin-bottom:12px">No surprises</span>
-        <h3>Nothing due until you love it</h3>
-        <p>You see your free demo first. Builds are split in two: half to start, half at launch. <b style="color:var(--text)">You own your domain, site, content, accounts and customer list.</b> Always.</p>
-      </div>
-    </div>
+    <p class="own rv"><b>You own your domain, site, content, accounts and customer list.</b> Always. Need a logo refresh, extra pages or help with your Google Business profile? <a href="#demo">Just ask</a>.</p>
   </div>
 </section>
 
@@ -766,25 +752,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
         <span class="chip">MEET THE BUILDER</span>
         <h2 class="h-xl rv">Hey, I'm Ryan.</h2>
         <p class="h-md rv">Machinist by day.<br/>Web developer by night.</p>
-        <p class="rv">When my shift at the plant is over, my work isn't done. That's when I design and build websites for Bowling Green businesses.</p>
+        <p class="rv">By day I run machines at an automotive plant here in Bowling Green, making car parts. When my shift is over, my work isn't done. RyGar Labs is a one-man shop: I plan every site around your business, run the build and launch it myself.</p>
       </div>
       <div class="big-orbit rv"><img src="/assets/orbit-logo.svg" alt="RyGar Labs orbit logo" width="360" height="360"/></div>
-    </div>
-
-    <div class="shifts">
-      <div class="shift rv">
-        <span class="label amber">06:00 · Day shift</span>
-        <h3>I make car parts for a living.</h3>
-        <p>Machinist at an automotive plant right here in Bowling Green. That mindset comes home with me.</p>
-        <div class="specs"><div class="spec"><small>SPEC</small><b>Tight tolerances</b></div><div class="spec"><small>CLOCK</small><b>Real deadlines</b></div><div class="spec"><small>QC</small><b>Off-spec doesn't ship</b></div></div>
-      </div>
-      <div class="shift rv">
-        <span class="label">18:00 · After hours</span>
-        <h3>Then I build <span class="amb">websites.</span></h3>
-        <p>RyGar Labs is a one-man shop. I plan every site around your business, run the build and launch it myself.</p>
-        <div class="term" aria-label="What that means for you"><div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <ul><li>No templates</li><li>No handoffs. You deal with me</li><li>Fast on every phone</li><li>Built to make your phone ring</li></ul></div>
-      </div>
     </div>
 
     <div class="sec-head rules-head">
@@ -810,7 +780,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     </div>
     <div class="faq-list">
       <details><summary>Is the demo really free?</summary><p>Yes. I build a working demo using your real photos, logo and services. If you like it, we fine-tune it together and go live. If you don't, you owe nothing.</p></details>
-      <details><summary>What does the $45/mo Hosting &amp; care cover?</summary><p>Hosting, backups, security updates and small edits like new hours, photos, prices or a holiday special. No $100 bill every time something changes.</p></details>
       <details><summary>Who owns the website when it's done?</summary><p>You do. Your domain and your site stay in your name. The content, the accounts and your customer list are yours. If we ever part ways, everything goes with you.</p></details>
       <details><summary>Do I have to sign a contract?</summary><p>No. Monthly plans are month-to-month and can be stopped with a week's notice. One-time builds use a simple one-page agreement so we both know exactly what's being made.</p></details>
       <details><summary>I already have a website. Can you still help?</summary><p>Yes. I'll give you an honest read on whether it's worth updating or rebuilding, and I can build a free demo so you can compare side by side.</p></details>
@@ -825,7 +794,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     <!-- old anchors from v2 (/#quote, /#contact) still land here -->
     <span id="quote"></span><span id="contact"></span>
     <h2 class="h-lg rv">Want a website that works <span class="amb">the night shift?</span></h2>
-    <div class="notif rv" aria-hidden="true"><span class="ni"><img src="/assets/orbit-logo.svg" alt=""/></span><div class="nb"><div class="nt">RyGar Labs <span>now</span></div><strong>Your free demo is ready</strong><p>Tap to see your new website.</p></div></div>
     <p class="cta-sub rv">Tell me about your business and <b>I'll build a free demo</b>. No cost, no strings. I usually reply within a day.</p>
 
     <!-- ============================================================
@@ -881,7 +849,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <a href="mailto:contact@rygarlabs.com">contact@rygarlabs.com</a>
       <a href="/website-maintenance/">Website maintenance</a>
       <a href="/areas-i-serve/">Bowling Green, KY &amp; nearby</a>
-      <span>© 2026</span>
+      <span>© 2027</span>
     </div>
   </div>
 </footer>

@@ -3,31 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asideo — Behind the build · RyGar Labs</title>
+<title>Asideo: how the app was built | RyGar Labs</title>
 <meta name="description" content="How Asideo was built: hands-free voice notes for iPhone, with on-device transcription and Apple Intelligence formatting. A case study from RyGar Labs.">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#05080c">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<meta property="og:title" content="Asideo — Behind the build">
+<meta property="og:title" content="Asideo: how the app was built">
 <meta property="og:description" content="How Asideo was built: hands-free voice notes, on-device transcription, Apple Intelligence formatting.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rygarlabs.com/asideo/">
-<meta property="og:image" content="https://rygarlabs.com/og-image.png">
+<meta property="og:image" content="https://rygarlabs.com/og-image.jpg">
 
 <style>
+  @font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter.woff2') format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-weight:100 800;font-display:swap;src:url('/assets/fonts/jetbrains-mono.woff2') format('woff2')}
   :root {
-    --bg: #0a0a0c;
-    --bg-elev: #131318;
-    --bg-card: #1a1a22;
-    --ink: #f0f0f4;
-    --ink-soft: #a4a4b0;
-    --ink-faint: #5e5e6e;
-    --border: #26262f;
-    --accent: #7cf5c4;
-    --accent-glow: rgba(124, 245, 196, 0.15);
+    --bg: #05080c;
+    --bg-elev: #0b1119;
+    --bg-card: #0e1620;
+    --ink: #f2f4f6;
+    --ink-soft: #b4bdc7;
+    --ink-faint: #8b96a3;
+    --border: #1b2530;
+    --accent: #e3a14f;
+    --accent-glow: rgba(46, 143, 181, 0.16);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -44,7 +46,7 @@
     content: "";
     position: fixed; inset: 0;
     background: radial-gradient(circle at 20% 0%, var(--accent-glow), transparent 50%),
-                radial-gradient(circle at 80% 100%, rgba(124, 124, 245, 0.06), transparent 50%);
+                radial-gradient(circle at 80% 100%, rgba(227, 161, 79, 0.07), transparent 50%);
     pointer-events: none;
     z-index: 0;
   }
@@ -55,7 +57,7 @@
     padding: 1.25rem 2rem;
     display: flex; justify-content: space-between; align-items: center;
     z-index: 100;
-    background: rgba(10, 10, 12, 0.7);
+    background: rgba(5, 8, 12, 0.82);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s;
@@ -226,6 +228,9 @@
     font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
   }
 
+  .next-cta p a { display: inline; padding: 0; background: none; font-weight: 400; font-size: inherit; }
+  .next-cta p a:hover { transform: none; box-shadow: none; }
+
   footer {
     border-top: 1px solid var(--border);
     padding: 2rem;
@@ -245,24 +250,22 @@
 
 <nav id="nav">
   <a class="logo" href="/">
-    <span class="logo-dot"></span>
+    <img src="/assets/orbit-logo.svg" alt="" width="36" height="36">
     RyGar Labs
   </a>
-  <a class="nav-back" href="/">← All work</a>
+  <a class="nav-back" href="/">← Back to RyGar Labs</a>
 </nav>
 
 <header class="case-header">
   <div class="container">
-    <div class="case-eyebrow">/ case study — Asideo</div>
+    <div class="case-eyebrow">Case study: Asideo</div>
     <h1 class="case-title">Voice notes that finish themselves.</h1>
     <p class="case-lead">
-      Asideo lets you triple-tap the back of your iPhone, talk, and end up with a structured note — meeting summary, diary entry, action list — without your audio ever leaving the device.
+      Asideo lets you triple-tap the back of your iPhone, talk, and end up with a structured note, like a meeting summary, a diary entry or an action list. Your audio never leaves the phone.
     </p>
     <div class="case-meta">
-      <span>iOS · 2026</span>
-      <span>·</span>
+      <span>iPhone app</span>
       <span>Solo build</span>
-      <span>·</span>
       <a href="https://apps.apple.com/us/app/asideo/id6773941568">Live on App Store ↗</a>
     </div>
   </div>
@@ -273,10 +276,10 @@
 
     <h2>The brief</h2>
     <p>
-      Voice note apps have always been split. The capture half is solved — every phone has a recorder. The output half is not: you end up with a transcript that's literal and unstructured, which means you have to clean it up before it's actually useful. So most people stop using voice notes for anything but reminders.
+      Voice note apps have always been split. Recording is solved, because every phone has a recorder. What you get back isn’t. It’s a word-for-word transcript you have to clean up before you can use it, so most people stop using voice notes for anything but reminders.
     </p>
     <p>
-      The opening: in 2026, Apple shipped <strong>FoundationModels</strong> — an on-device LLM accessible from any iOS 26+ app — alongside an upgraded on-device <strong>SpeechAnalyzer</strong>. For the first time, you could take a voice note, transcribe it, and structure it into something useful — all without sending audio off the device. Asideo is a bet on that moment.
+      The opening came with iOS 26. Apple gave apps <strong>FoundationModels</strong>, a language model that runs on the phone, and <strong>SpeechAnalyzer</strong>, a better on-device transcriber. Put together, they can turn a voice note into something useful without sending the audio anywhere. Asideo is a bet on that.
     </p>
 
     <div class="pullquote">
@@ -288,14 +291,14 @@
       Asideo 1.0 puts five hands-free triggers in front of the same recording flow, so capture happens before friction has a chance to talk you out of it:
     </p>
     <ul>
-      <li><strong>Back Tap</strong> — double or triple-tap the back of the phone</li>
-      <li><strong>Action Button</strong> — for iPhone 15 Pro and later</li>
-      <li><strong>"Hey Siri, Asideo"</strong> — App Intents integration</li>
-      <li><strong>Shortcut</strong> — for HomeKit, automations, or third-party triggers</li>
-      <li><strong>In-app</strong> — the obvious one, for when the phone is already in your hand</li>
+      <li><strong>Back Tap</strong>: double or triple-tap the back of the phone</li>
+      <li><strong>Action Button</strong>: for iPhone 15 Pro and later</li>
+      <li><strong>"Hey Siri, Asideo"</strong>: App Intents integration</li>
+      <li><strong>Shortcut</strong>: for HomeKit, automations, or third-party triggers</li>
+      <li><strong>In-app</strong>: the obvious one, for when the phone is already in your hand</li>
     </ul>
     <p>
-      When you stop talking, the audio is transcribed on-device and handed to Apple Intelligence with a format instruction — diary entry, meeting summary, structured list — that you can swap per-note. The result is a clean, readable note you can share to the system share sheet or send to Notes, Mail, or anywhere else iOS reaches.
+      When you stop talking, the audio is transcribed on-device and handed to Apple Intelligence with a format you pick for each note: diary entry, meeting summary or list. You get a clean note you can send to Notes, Mail or anywhere else you share from.
     </p>
 
     <h2>The technical bet</h2>
@@ -326,12 +329,12 @@
       </div>
     </div>
     <p>
-      iOS 26.4 as the minimum is the load-bearing decision. It cuts off a chunk of the install base, but it's what unlocks the privacy story (nothing leaves the device) and the framing (Apple Intelligence, not a third-party LLM). The trade-off was made deliberately: a smaller addressable market for a meaningfully better product, with room to relax the OS floor as adoption catches up.
+      Requiring iOS 26.4 was the big decision. It leaves out people on older phones, but it’s what lets the whole thing run on the device with Apple Intelligence. I picked fewer users and a better app, and more people can run it every time they update.
     </p>
 
     <h2>The pivot</h2>
     <p>
-      Asideo didn't start this focused. An early version tried to do more — a soundboard sat alongside the capture flow, and the app's identity was split between "make sounds" and "make notes." It demoed fine. It just didn't have a point.
+      Asideo didn't start this focused. An early version had a soundboard next to the recorder, and it couldn’t decide whether it made sounds or made notes. It demoed fine. It just didn't have a point.
     </p>
     <div class="scope-shift">
       <span class="scope-pill">soundboard + voice notes + extras</span>
@@ -339,15 +342,15 @@
       <span class="scope-pill kept">one hands-free capture flow</span>
     </div>
     <p>
-      The turning point was admitting that the soundboard was a different app wearing the same icon. Cutting it back to a secondary feature — and rebuilding everything around a single job, <span class="accent">talk and get a structured note</span> — is what made the privacy story, the trigger lineup, and the name all line up. The growth wasn't adding features. It was having the discipline to remove them.
+      The turning point was admitting that the soundboard was a different app wearing the same icon. I cut it back to a side feature and rebuilt everything around one job: <span class="accent">talk, and get a finished note</span>. After that the name, the privacy and the five triggers all made sense together.
     </p>
     <div class="pullquote">
-      One job done well beats five done okay — and knowing which job is the whole game.
+      One job done well beats five done okay.
     </div>
 
     <h2>What's next</h2>
     <p>
-      The 1.0 release is small on purpose. The next moves are about depth, not breadth: more structured output formats people can pick from, better defaults based on what you actually capture, and tightening the latency between "stop talking" and "have a useful note."
+      The 1.0 release is small on purpose. Next up: more note formats to pick from, better defaults based on what you record, and less waiting between when you stop talking and when the note is ready.
     </p>
 
   </div>
@@ -356,13 +359,13 @@
 <div class="next-cta">
   <div class="container">
     <a href="https://apps.apple.com/us/app/asideo/id6773941568">View Asideo on the App Store →</a>
-    <p>// or <a href="/#contact" style="color: var(--ink-soft); text-decoration: none;">start a project with the studio</a></p>
+    <p>Or <a href="/#demo" style="color: var(--ink-soft); text-decoration: underline;">get a free website demo</a></p>
   </div>
 </div>
 
 <footer>
-  <span>© 2026 RyGar Labs</span>
-  <span>// built by hand</span>
+  <span>© 2027 RyGar Labs</span>
+  <span>Bowling Green, KY</span>
 </footer>
 
 <script>
